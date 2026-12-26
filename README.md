@@ -1,6 +1,6 @@
-# Semaglutid projesi (eğitim amaçlı)
+# Semaglutid Projesi
 
-İki modül, tek menü. **Tedavi, doz veya reçete kararı için kullanılamaz; karar hekimindir.**
+Üç modül, tek masaüstü arayüzü ve terminal menüsü.
 
 ```
 semaglutid_projesi/
@@ -95,3 +95,7 @@ Gerçek veride bulunanlar (`cikti_cpu/`):
 ## İştah senaryosunun kaynakları
 - Blundell ve ark., 2017, *Diabetes Obes Metab* 19:1242 (semaglutid 1,0 mg, 12. hafta; gün boyu enerji alımı −%24)
 - Friedrichsen ve ark., 2021, *Diabetes Obes Metab* 23:754 (semaglutid 2,4 mg, 20. hafta; öğle öğünü enerji alımı −%35)
+
+---
+
+> **Dikkat:** Bu proje yalnızca eğitim amaçlıdır. Uygulamada yer alan simülasyonlar, grafikler ve tahminler bir doktor görüşü, tıbbi tanı, tedavi veya doz önerisi değildir; sağlık sorunları ve ilaç kullanımıyla ilgili kararlar için mutlaka bir hekime danışılmalıdır.

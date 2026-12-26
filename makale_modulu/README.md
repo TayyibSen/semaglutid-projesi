@@ -1,7 +1,6 @@
 # Makale modülü: dijital iğne
 
-Ozempic ve Wegovy çalışmalarının yayımlanmış sonuçlarından **öğrenen** doz → ilaç düzeyi → etki modeli.
-Eğitim amaçlıdır; grup ortalaması verir, doz veya tedavi kararı için kullanılamaz.
+Ozempic ve Wegovy çalışmalarının yayımlanmış sonuçlarından **öğrenen** doz → ilaç düzeyi → etki modeli (grup ortalaması verir).
 
 ## Çalıştırma
     python calistir.py        # öğren, doğrula, grafikler (~2 dk; cikti/)

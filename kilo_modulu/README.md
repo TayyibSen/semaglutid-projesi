@@ -1,7 +1,6 @@
 # Semaglutid kilo simülasyonu (yarı sentetik)
 
 NHANES'ten **gerçek başlangıç profilleri** + STEP çalışmalarının özet sonuçlarından üretilmiş **simüle kilo sonuçları**.
-Eğitim amaçlıdır; doz veya tedavi önerisi vermez.
 
 ## Çalıştırma
     pip install numpy pandas scipy scikit-learn matplotlib
