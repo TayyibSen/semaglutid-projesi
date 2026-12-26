@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Yerel uygulama ve deney klasörleri
+.uygulama_verisi/
+deney_ilac_istah/
+
+# İşletim sistemi ve editör
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# FoodPics ham görselleri (telif nedeniyle repoya eklenmez)
+FoodPics_extended_2026/
+*.zip
