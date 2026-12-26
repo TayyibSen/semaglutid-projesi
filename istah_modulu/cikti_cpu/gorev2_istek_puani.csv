@@ -1,0 +1,5 @@
+model,cv_R2,test_R2,test_R2_ss
+Fiziksel (XGBoost),0.056,0.052,0.078
+Makro besin (XGBoost),0.323,0.321,0.048
+Fiziksel+makro (XGBoost),0.335,0.326,0.071
+Fiziksel+makro (Ridge),0.137,0.127,0.053

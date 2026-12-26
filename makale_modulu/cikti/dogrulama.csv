@@ -1,0 +1,6 @@
+sonuc,kurulum,ortalama_mutlak_hata
+Kilo,Egitim verisine uyum (sizintili: ayni veri),0.54
+Kilo,Tek kolu disarida birakma (ayni calismanin diger kollari egitimde),1.07
+Kilo,Bir calismayi disarida birakma (dogru),0.97
+Kilo,"Karsilastirma: yalniz doz ortalamasi, disarida birakma",1.81
+HbA1c,Bir calismayi disarida birakma (dogru),0.25

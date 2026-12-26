@@ -1,0 +1,2 @@
+model,cv_F1,test_F1,test_Acc,test_AUC,CM,secildi
+"CSV fiziksel (renk, boyut, karmasiklik)",0.8374691361045141,0.8011869436201781,0.7136752136752137,0.7506348400203148,"[32, 23, 44, 135]",True

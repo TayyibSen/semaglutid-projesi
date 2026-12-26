@@ -1,0 +1,5 @@
+model,MAE,R2,R2_diyabetsiz_24mg,kapsama_80
+Yalniz kol ortalamasi,6.313,0.325,-0.004,
+Dogrusal model,6.157,0.358,0.072,0.798
+Gradient boosting,6.205,0.348,0.057,
+Ust sinir (gercek formul),6.141,0.361,0.074,

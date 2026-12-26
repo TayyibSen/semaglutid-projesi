@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semaglutid Projesi · Tıbbi Simülasyon ve Görüntüleme Arayüzü</title>
+  <style>
+    :root {
+      --bg-outer: #ECEAE3;
+      --bg-shell: #F5F4F0;
+      --card: #FFFFFF;
+      --card-soft: #F7FAFD;
+      --border: #E5E3DC;
+      --border-blue: #CFE3FA;
+      --ink: #151A24;
+      --ink-2: #3A4354;
+      --muted: #667082;
+      --blue-1: #5CB9F8;
+      --blue-2: #2980E0;
+      --blue-3: #185BB5;
+      --blue-soft: #EBF5FF;
+      --blue-ink: #1757AC;
+      --warn-bg: #FFF4E5;
+      --warn-ink: #9E520B;
+      --danger-bg: #FDECE9;
+      --danger-ink: #A83625;
+      --ok-bg: #E8F6EE;
+      --ok-ink: #16653B;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-scale: 1;
+    }
+
+    html { font-size: 16px; }
+    html.large-text { font-size: 18.5px; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      border-radius: 32px;
+      border: 1px solid #E4E1D8;
+      box-shadow: 0 22px 60px rgba(18, 35, 62, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+      padding: 18px 22px 24px;
+    }
+
+    /* Header & Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #2880E0, #1655AA);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(24, 91, 181, 0.25);
+      flex-shrink: 0;
+    }
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn:hover {
+      border-color: #9CC9F8;
+      color: var(--blue-ink);
+      transform: translateY(-1px);
+    }
+    .nav-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(21, 26, 36, 0.16);
+    }
+    .nav-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #62C0FA;
+      display: none;
+    }
+    .nav-btn.active .dot { display: inline-block; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .access-btn {
+      border: 1.5px solid var(--border-blue);
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      border-radius: 999px;
+      padding: 9px 15px;
+      min-height: 42px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .access-btn:hover { background: #DCEEFF; }
+    .access-btn.active {
+      background: var(--blue-2);
+      border-color: var(--blue-2);
+      color: #fff;
+    }
+
+    /* Reassuring Educational Banner */
+    .notice-bar {
+      background: #EDF5FE;
+      border: 1px solid #D3E6FB;
+      border-left: 5px solid var(--blue-2);
+      border-radius: 16px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      color: #1F3B61;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Workspace Layout */
+    .shell-body {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .icon-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 48px;
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+    .rail-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .rail-btn:hover { border-color: #9CC9F8; color: var(--blue-ink); }
+    .rail-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(21, 26, 36, 0.16);
+    }
+
+    .tab-stage { flex: 1; min-width: 0; }
+    .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bento Grids */
+    .bento-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3.2fr) minmax(0, 3.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .bento-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .foto-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4.1fr) minmax(0, 7.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .foto-right-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    /* Signature Cards */
+    .white-card {
+      background: var(--card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 22px rgba(20, 36, 62, 0.045);
+      padding: 18px;
+    }
+
+    .blue-hero-card {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(168, 226, 255, 0.45) 0%, rgba(168, 226, 255, 0) 48%),
+        radial-gradient(circle at 86% 88%, rgba(12, 65, 148, 0.34) 0%, rgba(12, 65, 148, 0) 54%),
+        linear-gradient(155deg, #54B5F6 0%, #287EE0 48%, #1759B2 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: 0 18px 42px rgba(25, 96, 189, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.3s ease;
+    }
+    .blue-hero-card.status-warn {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(182, 225, 255, 0.4) 0%, rgba(182, 225, 255, 0) 48%),
+        linear-gradient(155deg, #4292DC 0%, #2465B2 54%, #1A4785 100%);
+    }
+    .blue-hero-card.status-danger {
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 206, 186, 0.32) 0%, rgba(255, 206, 186, 0) 48%),
+        linear-gradient(155deg, #D5654D 0%, #B34331 55%, #8A2E20 100%);
+      box-shadow: 0 18px 42px rgba(179, 67, 49, 0.25);
+    }
+
+    .blue-control-card {
+      background:
+        radial-gradient(circle at 18% 16%, rgba(173, 228, 255, 0.45) 0%, rgba(173, 228, 255, 0) 52%),
+        linear-gradient(150deg, #55B6F7 0%, #2B82E2 54%, #1A5FB8 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(28, 102, 198, 0.20);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slate-control-card {
+      background:
+        radial-gradient(circle at 20% 14%, rgba(122, 168, 219, 0.22) 0%, rgba(122, 168, 219, 0) 54%),
+        linear-gradient(155deg, #323F52 0%, #212A38 58%, #18202C 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 14px 30px rgba(21, 30, 46, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Typography Helpers */
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .page-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+    .hero-kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .hero-number {
+      font-size: 3.3rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .hero-unit {
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+    .hero-meta { font-size: 0.88rem; line-height: 1.5; }
+    .hero-meta strong { color: var(--blue-ink); }
+
+    /* 3-Segment Glowing Hospital Blue Bar */
+    .seg-wrap { position: relative; margin-top: 18px; }
+    .seg-pointer {
+      position: absolute;
+      top: -11px;
+      z-index: 5;
+      transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .seg-pointer-inner {
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .seg-tri {
+      width: 0; height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid var(--ink);
+    }
+    .seg-line { width: 2px; height: 42px; background: rgba(21,26,36,0.78); }
+    .seg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg-box {
+      height: 38px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .seg-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background-image: radial-gradient(#fff 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+    }
+    .seg-1 { background: linear-gradient(90deg, #9DD5FF, #6FC0FA); }
+    .seg-2 { background: linear-gradient(90deg, #60B6F8, #3A93EB); }
+    .seg-3 { background: linear-gradient(90deg, #328BE7, #1960BC); }
+    .seg-ring {
+      width: 13px; height: 13px;
+      border-radius: 999px;
+      border: 2.5px solid #fff;
+      background: #1B64C0;
+      box-shadow: 0 0 10px rgba(255,255,255,0.9);
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    .seg-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 7px;
+      gap: 6px;
+    }
+
+    /* Subtabs */
+    .subtabs {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .subtab {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+    .subtab:hover { color: var(--ink); }
+    .subtab.active { color: var(--ink); }
+    .subtab.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -11.5px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--ink);
+    }
+    .pill-count {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #E5E8EE;
+      color: var(--ink-2);
+    }
+    .subtab.active .pill-count { background: var(--blue-2); color: #fff; }
+
+    /* Interactive Tick-Column Control Box (Elder-friendly: drag columns + minus/plus + type!) */
+    .slider-box {
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slider-box.on-blue {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .slider-box.on-dark {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .slider-box.on-white {
+      background: var(--card-soft);
+      border: 1px solid #DCE9F7;
+      color: var(--ink);
+    }
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slider-label { font-size: 0.9rem; font-weight: 700; line-height: 1.25; }
+    .slider-hint { font-size: 0.78rem; opacity: 0.8; display: block; font-weight: 400; }
+
+    .stepper-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .step-btn:hover { background: rgba(255,255,255,0.32); transform: scale(1.06); }
+    .step-btn:active { transform: scale(0.95); }
+    .on-white .step-btn {
+      background: #fff;
+      border-color: #C7DDF6;
+      color: var(--blue-ink);
+    }
+    .on-white .step-btn:hover { background: var(--blue-soft); }
+
+    .val-input {
+      width: 64px;
+      text-align: center;
+      font-size: 1.28rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: inherit;
+      padding: 2px 4px;
+      outline: none;
+    }
+    .val-input:focus {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.5);
+    }
+    .on-white .val-input { color: var(--blue-ink); }
+    .on-white .val-input:focus { background: #fff; border-color: var(--blue-2); }
+
+    .tick-slider {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 38px;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+      padding: 4px 0 2px;
+    }
+    .tick-col {
+      flex: 1;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: height 0.13s ease, background-color 0.13s ease;
+    }
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+
+    /* Choice Pills */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .choice-btn {
+      flex: 1;
+      min-width: 72px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .choice-btn.active {
+      background: #4DA9F6;
+      border-color: #77C2FA;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(45, 134, 227, 0.35);
+    }
+
+    .on-white .choice-btn {
+      background: #F4F6FA;
+      border-color: #DCE3EC;
+      color: var(--ink-2);
+    }
+    .on-white .choice-btn.active {
+      background: var(--blue-2);
+      border-color: var(--blue-2);
+      color: #fff;
+    }
+
+    /* Mini KPI cards */
+    .mini-kpi {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 136px;
+      box-shadow: 0 4px 16px rgba(20, 36, 62, 0.04);
+    }
+    .mini-icon {
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    .mini-val {
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .dot-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 7px);
+      gap: 4px;
+      padding-bottom: 4px;
+    }
+    .dot-cell { width: 7px; height: 7px; border-radius: 999px; background: #DFE6F0; }
+    .dot-cell.on { background: var(--blue-2); }
+
+    /* Feed / Checklist rows */
+    .feed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: #F8F8F5;
+      border: 1px solid #ECEAE2;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .feed-row:hover { background: #EDF5FE; border-color: #C9E1FB; }
+    .feed-icon {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .badge-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Right Panel Frosted Subboxes */
+    .frost-box {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .white-note-box {
+      background: #fff;
+      color: var(--ink-2);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      box-shadow: 0 6px 16px rgba(10, 32, 68, 0.10);
+    }
+
+    /* Action Buttons */
+    .btn-primary-dark {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary-dark:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-white {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 999px;
+      padding: 11px 16px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-white:hover { transform: translateY(-1px); }
+    .btn-frost {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      padding: 11px 16px;
+      min-height: 46px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-frost:hover { background: rgba(255,255,255,0.28); }
+
+    /* Text Inputs */
+    .text-field {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .text-field::placeholder { color: rgba(255,255,255,0.55); }
+    .text-field:focus { border-color: #77C2FA; background: rgba(255,255,255,0.18); }
+
+    /* Photo Dropzone */
+    .dropzone {
+      border: 2.5px dashed #8AC3F9;
+      background: #F4F9FF;
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      background: #E6F3FF;
+      border-color: var(--blue-2);
+    }
+    .dropzone img.preview-img {
+      max-height: 250px;
+      max-width: 100%;
+      border-radius: 18px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+      box-shadow: 0 8px 20px rgba(20, 48, 90, 0.14);
+    }
+
+    /* Clean Accessible Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.clean-table th {
+      text-align: left;
+      background: #F0F6FD;
+      color: #1A3A63;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-bottom: 2px solid #D5E5F8;
+    }
+    table.clean-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #ECEAE3;
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    table.clean-table tr:last-child td { border-bottom: none; }
+    table.clean-table tr:hover td { background: #FAFBFD; }
+
+    /* Chart Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(20, 45, 85, 0.08);
+    }
+    .gallery-card img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      background: #fff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 36, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      background: #fff;
+      border-radius: 24px;
+      padding: 18px;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 92vh;
+      overflow: auto;
+    }
+    .lightbox-inner img { width: 100%; border-radius: 14px; display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 900;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .bento-3 { grid-template-columns: 1fr; }
+      .bento-2 { grid-template-columns: 1fr; }
+      .foto-layout, .foto-right-top { grid-template-columns: 1fr; }
+      .icon-rail { display: none; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 8px; }
+      .app-shell { padding: 14px; border-radius: 22px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-number { font-size: 2.6rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-nav">
+        <div class="brand-mark" title="Semaglutid Projesi">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+        </div>
+        <nav class="nav-strip" aria-label="Ana sekmeler">
+          <button class="nav-btn active" data-tab="hasta"><span class="dot"></span>1 · Hasta</button>
+          <button class="nav-btn" data-tab="igne"><span class="dot"></span>2 · Dijital İğne</button>
+          <button class="nav-btn" data-tab="foto"><span class="dot"></span>3 · Foto ile İstek</button>
+          <button class="nav-btn" data-tab="sonuclar"><span class="dot"></span>4 · Sonuçlar</button>
+          <button class="nav-btn" data-tab="hakkinda"><span class="dot"></span>Hakkında</button>
+        </nav>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-large-text" class="access-btn" title="Tüm yazıları büyütüp okumayı kolaylaştırın">
+          A+ Yazıyı Büyüt
+        </button>
+      </div>
+    </header>
+
+    <!-- REASSURING DISCLAIMER -->
+    <div class="notice-bar">
+      <div><strong>Bilgilendirme:</strong> Bu arayüz eğitim ve tıbbi görüntüleme dersi projesi amaçlıdır. Gösterilen sayılar simülasyon ve grup ortalamasıdır; <strong>ilaç veya doz kararı hekimindir.</strong></div>
+    </div>
+
+    <div class="shell-body">
+      <!-- LEFT ICON RAIL -->
+      <aside class="icon-rail" aria-label="Hızlı geçiş">
+        <button class="rail-btn active" data-tab="hasta" title="1 · Hasta Değerlendirme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="igne" title="2 · Dijital İğne">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="foto" title="3 · Foto ile İstek">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="sonuclar" title="4 · Sonuçlar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="hakkinda" title="Hakkında">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </button>
+      </aside>
+
+      <!-- MAIN TAB STAGE -->
+      <div class="tab-stage">
+
+        <!-- ================================================================== -->
+        <!-- TAB 1 · HASTA DEĞERLENDİRME                                        -->
+        <!-- ================================================================== -->
+        <section id="tab-hasta" class="tab-pane active">
+          <div class="bento-3">
+
+            <!-- COL 1: Hero + BMI Bar + Interactive Controls -->
+            <div class="col-stack">
+              <div>
+                <h1 class="page-title">1 · Hasta Değerlendirme</h1>
+                <p class="page-sub">Değerleri çubuktan sürükleyerek veya <strong>− / +</strong> düğmelerine basarak kolayca ayarlayın.</p>
+
+                <div class="hero-kpi-row">
+                  <div>
+                    <span id="h-hero-pct" class="hero-number">−15,8</span><span class="hero-unit">%</span>
+                  </div>
+                  <div class="hero-meta">
+                    <div id="h-hero-kg"><strong>≈ −16 kg (104 → 88 kg)</strong></div>
+                    <div id="h-hero-range" style="color:var(--ink-2)">10 kişiden 8'i: −%28 ile −%3</div>
+                    <div id="h-hero-sub" style="color:var(--muted)">68. hafta · 2,4 mg · Diyabetsiz</div>
+                  </div>
+                </div>
+
+                <!-- 3-Segment Glowing BMI Bar -->
+                <div class="seg-wrap">
+                  <div id="h-bmi-ptr" class="seg-pointer" style="left:63%">
+                    <div class="seg-pointer-inner">
+                      <div class="seg-tri"></div>
+                      <div class="seg-line"></div>
+                    </div>
+                  </div>
+                  <div class="seg-grid">
+                    <div class="seg-box seg-1"></div>
+                    <div class="seg-box seg-2"></div>
+                    <div class="seg-box seg-3"><div class="seg-ring"></div></div>
+                  </div>
+                  <div class="seg-labels">
+                    <span>Normal / Düşük (&lt;27)</span>
+                    <span>STEP Aralığı (27–35)</span>
+                    <strong id="h-bmi-label" style="color:var(--ink)">BMI 38,2 · Obez</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subtabs -->
+              <div class="subtabs">
+                <button class="subtab active" data-hsub="temel">Temel Bilgiler <span class="pill-count">3</span></button>
+                <button class="subtab" data-hsub="kan">Kan Değerleri <span class="pill-count" id="h-kan-badge">5</span></button>
+                <button class="subtab" data-hsub="oyku">Sağlık Öyküsü <span class="pill-count" id="h-oyku-badge">0</span></button>
+              </div>
+
+              <!-- Subpanel: Temel -->
+              <div id="hpanel-temel" class="grid-2">
+                <!-- Luminous Blue Card -->
+                <div class="blue-control-card">
+                  <div>
+                    <div style="font-weight:700;font-size:1rem">Vücut Ölçüleri</div>
+                    <div style="font-size:0.82rem;opacity:0.85">Çubuğu kaydırın veya − / + kullanın</div>
+                  </div>
+
+                  <div class="slider-box on-blue" id="ctrl-h-kilo"></div>
+                  <div class="slider-box on-blue" id="ctrl-h-boy"></div>
+                </div>
+
+                <!-- Warm Slate Card -->
+                <div class="slate-control-card">
+                  <div>
+                    <div style="font-weight:700;font-size:1rem">Hasta Profili & Doz</div>
+                    <div style="font-size:0.82rem;opacity:0.78">Yaş, cinsiyet, diyabet ve doz</div>
+                  </div>
+
+                  <div class="slider-box on-dark" id="ctrl-h-yas"></div>
+
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Cinsiyet</div>
+                    <div class="choice-group" id="h-cins-grp">
+                      <button class="choice-btn active" data-v="Kadın">Kadın</button>
+                      <button class="choice-btn" data-v="Erkek">Erkek</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Tip 2 Diyabet Tanısı</div>
+                    <div class="choice-group" id="h-dyb-grp">
+                      <button class="choice-btn active" data-v="Hayır">Hayır</button>
+                      <button class="choice-btn" data-v="Evet">Evet</button>
+                      <button class="choice-btn" data-v="Bilinmiyor">Bilinmiyor</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Haftalık İlaç Dozu (STEP)</div>
+                    <div class="choice-group" id="h-doz-grp"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subpanel: Kan Değerleri -->
+              <div id="hpanel-kan" class="white-card" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+                  <div>
+                    <strong style="font-size:1rem">Kan Tahlili Değerleri</strong>
+                    <div style="font-size:0.84rem;color:var(--muted)">Elinizde olmayan tahlillerin işaretini kaldırabilirsiniz.</div>
+                  </div>
+                </div>
+                <div id="h-kan-list" class="grid-2"></div>
+              </div>
+
+              <!-- Subpanel: Sağlık Öyküsü -->
+              <div id="hpanel-oyku" class="white-card" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap">
+                  <div>
+                    <strong style="font-size:1rem">Sağlık Öyküsü (Prospektüs Soruları)</strong>
+                    <div style="font-size:0.84rem;color:var(--muted)">Emin olmadığınız soruları <em>Bilinmiyor</em> bırakabilirsiniz.</div>
+                  </div>
+                  <button id="h-all-hayir" class="access-btn">Tümünü "Hayır" Yap</button>
+                </div>
+                <div id="h-oyku-list" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding-right:4px"></div>
+              </div>
+            </div>
+
+            <!-- COL 2: Mini KPIs + Clinical Checks Feed + 68-Week Hover Curve -->
+            <div class="col-stack">
+              <div class="grid-2">
+                <div class="mini-kpi">
+                  <div class="mini-icon">≥5%</div>
+                  <div style="margin-top:10px">
+                    <div style="font-size:0.82rem;color:var(--muted);font-weight:600">En az %5 kilo verme olasılığı</div>
+                    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px">
+                      <span id="h-p5" class="mini-val">%87</span>
+                      <div id="h-dots-p5" class="dot-matrix"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mini-kpi">
+                  <div class="mini-icon">≥10%</div>
+                  <div style="margin-top:10px">
+                    <div style="font-size:0.82rem;color:var(--muted);font-weight:600">En az %10 kilo verme olasılığı</div>
+                    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px">
+                      <span id="h-p10" class="mini-val">%72</span>
+                      <div id="h-dots-p10" class="dot-matrix"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="white-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong style="font-size:0.98rem">Ön Kontrol Durumu</strong>
+                  <span style="font-size:0.8rem;color:var(--muted)">Detay için tıklayın</span>
+                </div>
+                <div id="h-feed" style="display:flex;flex-direction:column;gap:8px"></div>
+              </div>
+
+              <div class="white-card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                    <div>
+                      <strong style="font-size:1rem">68 Haftalık Kilo Seyri</strong>
+                      <div style="font-size:0.82rem;color:var(--muted)">Grafiğin üzerine dokunup haftaları görün</div>
+                    </div>
+                    <button id="h-unit-btn" class="access-btn" style="min-height:36px;padding:6px 12px">Gösterim: %</button>
+                  </div>
+                  <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px">
+                    <span id="h-curve-val" style="font-size:1.7rem;font-weight:600;font-variant-numeric:tabular-nums">−15,8%</span>
+                    <span id="h-curve-sub" style="font-size:0.84rem;color:var(--muted)">Plasebo: −%2,8</span>
+                  </div>
+                </div>
+                <svg id="h-chart" viewBox="0 0 360 185" style="width:100%;height:auto;margin-top:8px;overflow:visible"></svg>
+              </div>
+            </div>
+
+            <!-- COL 3: Right Luminous Blue Clinical Summary Panel -->
+            <aside id="h-right-card" class="blue-hero-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                  <div>
+                    <div id="hr-title" style="font-size:1.1rem;font-weight:700">Kadın · 46 Yaş</div>
+                    <div id="hr-sub" style="font-size:0.88rem;opacity:0.88">165 cm · 104 kg · BMI 38,2</div>
+                  </div>
+                  <div id="hr-icon" style="width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700">✓</div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px">
+                  <div>
+                    <div style="font-size:0.86rem;opacity:0.88">68. Haftada Beklenen Ortalama Kilo</div>
+                    <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px">
+                      <span id="hr-kg" style="font-size:2.7rem;font-weight:300;line-height:1;font-variant-numeric:tabular-nums">88 kg</span>
+                      <span id="hr-diff" style="font-size:0.92rem;font-weight:600;opacity:0.92">−16 kg</span>
+                    </div>
+                  </div>
+                  <div style="text-align:center;flex-shrink:0">
+                    <svg viewBox="0 0 100 58" width="96" height="56">
+                      <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="8" stroke-linecap="round"/>
+                      <path id="hr-arc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="126" stroke-dashoffset="42" style="transition:stroke-dashoffset 0.35s ease"/>
+                    </svg>
+                    <div style="margin-top:-18px;font-weight:700;font-size:0.95rem" id="hr-bmi">38,2</div>
+                    <div style="font-size:0.74rem;opacity:0.85">BMI (Vücut Kitle İndeksi)</div>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;background:rgba(255,255,255,0.16);padding:6px;border-radius:16px">
+                  <div id="hr-pill-ctrl" style="text-align:center;padding:8px;border-radius:12px;background:rgba(255,255,255,0.24);font-size:0.84rem;font-weight:700">✓ Engel Yok</div>
+                  <div id="hr-pill-sim" style="text-align:center;padding:8px;border-radius:12px;background:rgba(255,255,255,0.12);font-size:0.84rem;font-weight:600">STEP Simülasyonu</div>
+                </div>
+              </div>
+
+              <div class="frost-box" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+                <div>
+                  <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+                    <button class="choice-btn active" style="min-height:36px;padding:6px 12px;flex:none" data-hrtab="ozet">Özet Açıklama</button>
+                    <button class="choice-btn" style="min-height:36px;padding:6px 12px;flex:none" data-hrtab="bulgular">Ön Kontrol Detayı</button>
+                  </div>
+                  <div id="hr-body" style="font-size:0.93rem;line-height:1.58"></div>
+                </div>
+
+                <div class="white-note-box">
+                  <strong style="color:var(--blue-ink)">Önemli Hatırlatma:</strong> Bu sonuçlar benzer özellikteki kişilerin grup ortalamasıdır. İlacın size uygun olup olmadığına yalnızca doktorunuz karar verebilir.
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.3fr 1fr 0.8fr;gap:8px">
+                <button id="h-to-igne" class="btn-primary-dark">Dijital İğneye Aktar →</button>
+                <button id="h-ornek-btn" class="btn-white">✓ Örnek Hasta</button>
+                <button id="h-reset-btn" class="btn-frost">↺ Sıfırla</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 2 · DİJİTAL İĞNE                                               -->
+        <!-- ================================================================== -->
+        <section id="tab-igne" class="tab-pane">
+          <div class="bento-3">
+
+            <!-- COL 1: Inputs -->
+            <div class="col-stack">
+              <div>
+                <h1 class="page-title">2 · Dijital İğne Simülasyonu</h1>
+                <p class="page-sub">14 klinik çalışmadan öğrenilen modelle haftalık doz takvimi, atlanan hafta ve bırakma etkisini görün.</p>
+
+                <div class="hero-kpi-row">
+                  <div>
+                    <span id="i-hero-pct" class="hero-number">−14,9</span><span class="hero-unit">%</span>
+                  </div>
+                  <div class="hero-meta">
+                    <div id="i-hero-kg"><strong>110 → 94 kg</strong></div>
+                    <div id="i-hero-hba1c" style="color:var(--ink-2)">Diyabetsiz profil · Diyet + egzersiz</div>
+                    <div id="i-hero-diff" style="color:var(--muted)">Kesintisiz takvim aktif</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="blue-control-card">
+                <div>
+                  <div style="font-weight:700;font-size:1rem">Kişi Ölçüleri ve Tedavi Süresi</div>
+                  <div style="font-size:0.82rem;opacity:0.85">Çubuktan kaydırın veya − / + ile ayarlayın</div>
+                </div>
+                <div class="grid-2">
+                  <div class="slider-box on-blue" id="ctrl-i-boy"></div>
+                  <div class="slider-box on-blue" id="ctrl-i-kilo"></div>
+                </div>
+                <div class="slider-box on-blue" id="ctrl-i-hafta"></div>
+                <div class="slider-box on-blue" id="ctrl-i-hba1c" style="display:none"></div>
+              </div>
+
+              <div class="slate-control-card">
+                <div>
+                  <div style="font-weight:700;font-size:1rem">Doz Takvimi ve Kesintiler</div>
+                  <div style="font-size:0.82rem;opacity:0.78">İlaç takvimini veya atlanan haftaları seçin</div>
+                </div>
+
+                <div class="grid-2">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Tip 2 Diyabet</div>
+                    <div class="choice-group" id="i-dyb-grp">
+                      <button class="choice-btn active" data-v="false">Hayır</button>
+                      <button class="choice-btn" data-v="true">Evet</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Diyet + Egzersiz</div>
+                    <div class="choice-group" id="i-prg-grp">
+                      <button class="choice-btn active" data-v="true">Var</button>
+                      <button class="choice-btn" data-v="false">Yok</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Hazır Doz Takvimi</div>
+                  <div class="choice-group" id="i-tkv-grp">
+                    <button class="choice-btn active" data-v="4">Wegovy 2,4 mg</button>
+                    <button class="choice-btn" data-v="1">Ozempic 0,5 mg</button>
+                    <button class="choice-btn" data-v="2">Ozempic 1 mg</button>
+                    <button class="choice-btn" data-v="3">Ozempic 2 mg</button>
+                    <button class="choice-btn" data-v="kendi">Kendi Takvimim</button>
+                  </div>
+                </div>
+
+                <div id="i-kendi-wrap" style="display:none">
+                  <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Haftalık Dozlar (mg, boşlukla yazın; son doz tekrarlanır)</div>
+                  <input id="i-kendi" class="text-field" type="text" value="0.25 0.25 0.25 0.25 0.5" />
+                </div>
+
+                <div class="grid-2">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Atlanan Haftalar <span style="font-weight:400;opacity:0.7">(ör: 10, 11)</span></div>
+                    <input id="i-atlanan" class="text-field" type="text" placeholder="Yoksa boş bırakın" />
+                  </div>
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Bırakılan Hafta <span style="font-weight:400;opacity:0.7">(ör: 20)</span></div>
+                    <input id="i-birakma" class="text-field" type="number" min="1" max="104" placeholder="Bırakılmadı" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COL 2: Interactive Charts (Weight, Drug Level, HbA1c) -->
+            <div class="col-stack">
+              <div class="white-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+                  <div>
+                    <strong style="font-size:1rem">Kilo Değişimi (%)</strong>
+                    <div style="font-size:0.82rem;color:var(--muted)">Mavi bant %80 ortalama aralığı · kesikli çizgi kesintisiz takvim</div>
+                  </div>
+                  <span id="i-chart-kilo-badge" class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">—</span>
+                </div>
+                <svg id="i-chart-kilo" viewBox="0 0 380 185" style="width:100%;height:auto;overflow:visible"></svg>
+              </div>
+
+              <div class="white-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+                  <div>
+                    <strong style="font-size:1rem">Vücuttaki İlaç Düzeyi (mg eşdeğeri)</strong>
+                    <div style="font-size:0.82rem;color:var(--muted)">Haftalık enjeksiyon dozu ve yarılanma ömrüyle oluşan düzey</div>
+                  </div>
+                  <span id="i-chart-ilac-badge" class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">—</span>
+                </div>
+                <svg id="i-chart-ilac" viewBox="0 0 380 175" style="width:100%;height:auto;overflow:visible"></svg>
+              </div>
+
+              <div id="i-hba1c-card" class="white-card" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                  <div>
+                    <strong style="font-size:1rem">HbA1c (3 Aylık Şeker) Değişimi</strong>
+                    <div style="font-size:0.82rem;color:var(--muted)">Başlangıca göre puan cinsinden düşüş</div>
+                  </div>
+                  <span id="i-chart-a1c-badge" class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">—</span>
+                </div>
+                <svg id="i-chart-a1c" viewBox="0 0 380 165" style="width:100%;height:auto;overflow:visible"></svg>
+              </div>
+            </div>
+
+            <!-- COL 3: Right Luminous Blue Summary + 4-Week Table -->
+            <aside class="blue-hero-card">
+              <div>
+                <div style="font-size:0.86rem;opacity:0.88">Seçilen Takvim Sonucu</div>
+                <div style="display:flex;align-items:baseline;gap:12px;margin-top:6px">
+                  <span id="ir-kg" style="font-size:2.7rem;font-weight:300;line-height:1;font-variant-numeric:tabular-nums">94 kg</span>
+                  <span id="ir-pct" style="font-size:1rem;font-weight:700;opacity:0.92">−14,9%</span>
+                </div>
+                <div id="ir-meta" style="font-size:0.88rem;opacity:0.88;margin-top:6px">68. hafta · BMI 38,1</div>
+                <div id="ir-kesinti" style="margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.18);font-size:0.88rem;display:none"></div>
+              </div>
+
+              <div class="frost-box" style="flex:1;display:flex;flex-direction:column;gap:10px">
+                <strong style="font-size:0.95rem">Dört Haftada Bir Özet Tablo</strong>
+                <div style="max-height:290px;overflow-y:auto;border-radius:14px;background:rgba(255,255,255,0.95);color:var(--ink)">
+                  <table class="clean-table" id="i-table" style="font-size:0.82rem"></table>
+                </div>
+                <div id="ir-uyarilar" style="display:flex;flex-direction:column;gap:6px;font-size:0.85rem"></div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px">
+                <button id="i-to-foto" class="btn-primary-dark">3 · Foto Sekmesine Geç →</button>
+                <button id="i-demo-skip" class="btn-white">Atlanan Hafta Dene</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 3 · FOTO İLE İSTEK + İLAÇ/DOZ SÜRESİNE GÖRE İŞTAH SEYRİ        -->
+        <!-- ================================================================== -->
+        <section id="tab-foto" class="tab-pane">
+          <div class="foto-layout">
+
+            <!-- LEFT COL: 1. Foto & Profil -> 2. İlaç, Doz & Süre -->
+            <div class="col-stack">
+              <div>
+                <h1 class="page-title">3 · Yemek Fotoğrafı ile İstek Puanı</h1>
+                <p class="page-sub">Önce fotoğrafı ve profilinizi girip <strong>Fotoğrafı Puanla</strong> deyin; ardından ilaç, doz ve süre seçerek haftalık iştah azalmasını karşılaştırın.</p>
+              </div>
+
+              <!-- Step 1: Photo Upload -->
+              <div class="white-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong style="font-size:0.98rem">1. Adım · Yemek Fotoğrafı Yükle</strong>
+                  <span id="f-food-badge" class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">Fotoğraf bekleniyor</span>
+                </div>
+                <input id="f-file" type="file" accept="image/*" style="display:none" />
+                <div id="f-dropzone" class="dropzone" style="padding:18px 14px">
+                  <div id="f-empty-hint">
+                    <div style="width:50px;height:50px;border-radius:999px;background:var(--blue-soft);color:var(--blue-ink);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <div style="font-size:1rem;font-weight:700;color:var(--ink)">Yemek Fotoğrafı Seçin veya Buraya Bırakın</div>
+                    <div style="font-size:0.84rem;color:var(--muted);margin-top:3px">JPG, PNG veya WEBP · CLIP modeliyle puanlanır</div>
+                  </div>
+                  <img id="f-preview" class="preview-img" style="display:none;max-height:190px" alt="Yüklenen fotoğraf önizlemesi" />
+                  <div id="f-file-name" style="font-size:0.84rem;color:var(--blue-ink);font-weight:600;display:none"></div>
+                </div>
+
+                <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+                  <button id="f-pick-btn" class="access-btn" style="flex:1;min-height:44px;font-size:0.92rem">Fotoğraf Seç</button>
+                  <button id="f-run-btn" class="btn-primary-dark" style="flex:1.4;min-height:44px;font-size:0.94rem">Fotoğrafı Puanla</button>
+                </div>
+              </div>
+
+              <!-- Step 1b: Profile -->
+              <div class="slate-control-card">
+                <div>
+                  <div style="font-weight:700;font-size:1rem">Katılımcı Profili (Baz Puan İçin)</div>
+                  <div style="font-size:0.82rem;opacity:0.78">Model önce bu kişinin ilaçsız yeme isteğini hesaplar</div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Cinsiyet</div>
+                    <div class="choice-group" id="f-cins-grp">
+                      <button class="choice-btn active" data-v="Kadın">Kadın</button>
+                      <button class="choice-btn" data-v="Erkek">Erkek</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.88">Beslenme</div>
+                    <div class="choice-group" id="f-diyet-grp">
+                      <button class="choice-btn active" data-v="Omnivor">Hepçil</button>
+                      <button class="choice-btn" data-v="Vejetaryen">Vejetaryen</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="slider-box on-dark" id="ctrl-f-yas"></div>
+                <div class="grid-2">
+                  <div class="slider-box on-dark" id="ctrl-f-boy"></div>
+                  <div class="slider-box on-dark" id="ctrl-f-kilo"></div>
+                </div>
+              </div>
+
+              <!-- Step 2: Drug, Dose & Duration Selector -->
+              <div class="blue-control-card">
+                <div>
+                  <div style="font-weight:700;font-size:1rem">2. Adım · İlaç, Doz ve Kullanım Süresi</div>
+                  <div style="font-size:0.82rem;opacity:0.86">Fotoğraf puanlandıktan sonra ilaç ve süreyi değiştirerek grafiği canlı izleyin</div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.84rem;font-weight:600;margin-bottom:6px;opacity:0.9">İlaç ve Hedef Doz Seçimi</div>
+                  <div class="choice-group" id="f-tkv-grp">
+                    <button class="choice-btn active" data-v="4">Wegovy 2,4 mg</button>
+                    <button class="choice-btn" data-v="3">Ozempic 2 mg</button>
+                    <button class="choice-btn" data-v="2">Ozempic 1 mg</button>
+                    <button class="choice-btn" data-v="1">Ozempic 0,5 mg</button>
+                  </div>
+                </div>
+
+                <div class="slider-box on-blue" id="ctrl-f-hafta"></div>
+
+                <div class="grid-2">
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600;margin-bottom:4px;opacity:0.9">Atlanan Haftalar <span style="font-weight:400;opacity:0.78">(ör: 10, 11)</span></div>
+                    <input id="f-atlanan" class="text-field" type="text" placeholder="Yoksa boş bırakın" />
+                  </div>
+                  <div>
+                    <div style="font-size:0.82rem;font-weight:600;margin-bottom:4px;opacity:0.9">Bırakılan Hafta <span style="font-weight:400;opacity:0.78">(ör: 24)</span></div>
+                    <input id="f-birakma" class="text-field" type="number" min="1" max="104" placeholder="Bırakılmadı" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT WORKSPACE: Top (CLIP + Chart | Compact Blue Summary) + Bottom (Full-Width Spacious Table) -->
+            <div class="col-stack">
+              <div class="foto-right-top">
+
+                <!-- Top-Left: CLIP Baseline + Multi-Drug Chart -->
+                <div class="col-stack">
+                  <div class="white-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
+                      <strong style="font-size:1rem">İlaçsız Başlangıç İstek Puanı (CLIP)</strong>
+                      <span id="f-model-pill" class="badge-pill" style="background:#F2F4F8;color:var(--ink-2)">0–100 Ölçeği</span>
+                    </div>
+                    <div class="hero-kpi-row" style="margin-top:4px">
+                      <div>
+                        <span id="f-genel-val" class="hero-number" style="font-size:2.9rem">—</span><span class="hero-unit">/100</span>
+                      </div>
+                      <div class="hero-meta">
+                        <div id="f-genel-sub"><strong>Profiliniz için başlangıç tahmini</strong></div>
+                        <div id="f-model-sub" style="color:var(--muted)">Fotoğraf yükleyip <strong>Fotoğrafı Puanla</strong> düğmesine basın.</div>
+                      </div>
+                    </div>
+
+                    <div class="seg-wrap" style="margin-top:14px">
+                      <div id="f-crav-ptr" class="seg-pointer" style="left:50%;opacity:0.3">
+                        <div class="seg-pointer-inner">
+                          <div class="seg-tri"></div>
+                          <div class="seg-line"></div>
+                        </div>
+                      </div>
+                      <div class="seg-grid">
+                        <div class="seg-box seg-1"></div>
+                        <div class="seg-box seg-2"></div>
+                        <div class="seg-box seg-3"><div class="seg-ring"></div></div>
+                      </div>
+                      <div class="seg-labels">
+                        <span>Düşük İstek (0–33)</span>
+                        <span>Orta (34–66)</span>
+                        <span>Yüksek İstek (67–100)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="white-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+                      <div>
+                        <strong style="font-size:1.02rem">İlaç ve Doza Göre Haftalık İştah Azalması</strong>
+                        <div style="font-size:0.82rem;color:var(--muted)">Tek grafikte 4 doz · Fareyle haftaları gezerek karşılaştırın</div>
+                      </div>
+                      <span id="f-egri-badge" class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">Fotoğraf bekleniyor</span>
+                    </div>
+
+                    <div id="f-legend" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:0.8rem;color:var(--ink-2)">
+                      <span><strong style="color:#185BB5">━━</strong> Wegovy 2,4 mg</span>
+                      <span><strong style="color:#3C9AEF">━━</strong> Ozempic 2 mg</span>
+                      <span><strong style="color:#D4723D">━━</strong> Ozempic 1 mg</span>
+                      <span><strong style="color:#3C7A57">━━</strong> Ozempic 0,5 mg</span>
+                    </div>
+
+                    <svg id="f-istah-chart" viewBox="0 0 460 245" style="width:100%;height:auto;margin-top:6px;overflow:visible"></svg>
+                  </div>
+                </div>
+
+                <!-- Top-Right: Compact Luminous Blue Panel (No Dead Whitespace!) -->
+                <aside class="blue-hero-card" style="padding:18px;gap:12px">
+                  <div>
+                    <div id="fr-top-lbl" style="font-size:0.84rem;opacity:0.9">Seçilen İlaçla Hedef Haftada İştah</div>
+                    <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px">
+                      <span id="fr-profil" style="font-size:2.6rem;font-weight:300;line-height:1;font-variant-numeric:tabular-nums">—</span>
+                      <span style="font-size:0.95rem;opacity:0.85">/ 100</span>
+                    </div>
+                    <div id="fr-normal" style="font-size:0.86rem;opacity:0.92;margin-top:6px;line-height:1.45">Fotoğraf puanlandığında başlangıç puanı ve seçilen ilacın haftalık düşüş özeti burada görünür.</div>
+                    <div id="fr-kesinti" style="display:none;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.18);font-size:0.82rem"></div>
+                  </div>
+
+                  <div class="frost-box" style="padding:12px;display:flex;flex-direction:column;gap:8px">
+                    <div>
+                      <strong style="font-size:0.9rem">Seçilen Sürede 4 Doz Karşılaştırması</strong>
+                      <div style="font-size:0.76rem;opacity:0.85;margin-top:2px">Emax köprüsü (Blundell 2017 · Friedrichsen 2021):</div>
+                    </div>
+                    <div id="fr-doz-ozet" style="display:flex;flex-direction:column;gap:6px">
+                      <div style="padding:8px 10px;border-radius:12px;background:rgba(255,255,255,0.14);font-size:0.82rem;opacity:0.9">
+                        Fotoğraf puanlandığında 4 dozun son hafta karşılaştırması burada listelenir.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="white-note-box" style="padding:11px 13px;font-size:0.8rem">
+                    <strong style="color:var(--blue-ink)">Bilimsel Not:</strong> Başlangıç puanı gerçek FoodPics verisinden CLIP ile tahmin edilir. Haftalık düşüş tek yönlü PK→Emax <strong>senaryosudur</strong> (20. hafta sonrası uzatma).
+                  </div>
+
+                  <button id="f-to-sonuc" class="btn-primary-dark" style="width:100%;min-height:42px;padding:10px 14px">4 · Sonuçlar Sekmesine Geç →</button>
+                </aside>
+              </div>
+
+              <!-- Bottom Full-Width Spacious Table (Spans Under Both Chart & Blue Panel!) -->
+              <div class="white-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap">
+                  <div>
+                    <strong style="font-size:1.05rem">Haftalara Göre İlaç, İştah ve Kilo Tablosu</strong>
+                    <div id="f-tablo-sub" style="font-size:0.84rem;color:var(--muted)">Fotoğraf puanlandığında seçtiğiniz doz takviminin 4 haftalık ayrıntılı tablosu burada tam genişlikte açılır.</div>
+                  </div>
+                </div>
+                <div class="table-wrap" style="max-height:430px;overflow-y:auto">
+                  <table class="clean-table" id="f-hafta-table">
+                    <thead>
+                      <tr><th>Hafta</th><th>Doz (mg)</th><th>İlaç Düzeyi</th><th>Azalma (%)</th><th>İştah Puanı</th><th>Kilo (kg)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Önce 1. Adım'da bir yemek fotoğrafı yükleyip <strong>Fotoğrafı Puanla</strong> düğmesine basın.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Compact FoodPics ~1M Ratings Reference Strip -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.82rem;color:var(--muted)">
+                  <strong style="color:var(--ink)">Gerçek FoodPics (~1M oy) Grup Farkları:</strong>
+                  <span class="badge-pill" style="background:var(--blue-soft);color:var(--blue-ink)">Obez / Normal: +5,3</span>
+                  <span class="badge-pill" style="background:#F2F4F8;color:var(--ink-2)">Fazla kilolu / Normal: +1,5</span>
+                  <span class="badge-pill" style="background:#F2F4F8;color:var(--ink-2)">Vejetaryen / Hepçil: −5,5</span>
+                  <span class="badge-pill" style="background:#F2F4F8;color:var(--ink-2)">Kadın / Erkek: −6,0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 4 · SONUÇLAR VE GRAFİKLER                                      -->
+        <!-- ================================================================== -->
+        <section id="tab-sonuclar" class="tab-pane">
+          <div class="col-stack">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+              <div>
+                <h1 class="page-title">4 · Doğrulama Sonuçları ve Grafikler</h1>
+                <p class="page-sub">Modellerin başarı ölçümleri, veri sızıntısı karşılaştırmaları ve tüm araştırma grafikleri (büyütmek için grafiklere tıklayın).</p>
+              </div>
+              <div class="subtabs" style="border-bottom:none;padding-bottom:0">
+                <button class="subtab active" data-ssub="basari">Özet Başarı</button>
+                <button class="subtab" data-ssub="sizinti">Veri Sızıntısı</button>
+                <button class="subtab" data-ssub="dogrulama">STEP Karşılaştırma</button>
+                <button class="subtab" data-ssub="anomali">Anomaliler</button>
+                <button class="subtab" data-ssub="grafikler">Grafikler (7)</button>
+              </div>
+            </div>
+
+            <div id="spanel-basari" class="white-card">
+              <strong style="font-size:1.05rem;display:block;margin-bottom:6px">Modellerin Başarı Metrikleri</strong>
+              <p style="font-size:0.88rem;color:var(--muted);margin:0 0 14px">Tüm değerlendirmeler modelin eğitimde görmediği test verisinde ölçülmüştür. Hata ve farklar kilo değişimi (%) cinsindendir.</p>
+              <div class="table-wrap"><table class="clean-table" id="tbl-basari"></table></div>
+            </div>
+
+            <div id="spanel-sizinti" class="white-card" style="display:none">
+              <strong style="font-size:1.05rem;display:block;margin-bottom:6px">Veri Sızıntısı Karşılaştırması (Doğru vs. Sızıntılı Kurulum)</strong>
+              <p style="font-size:0.88rem;color:var(--muted);margin:0 0 14px">Aynı hastanın veya kopya görselin hem eğitimde hem testte yer alması skoru yapay olarak şişirir.</p>
+              <div class="table-wrap"><table class="clean-table" id="tbl-sizinti"></table></div>
+            </div>
+
+            <div id="spanel-dogrulama" class="white-card" style="display:none">
+              <strong style="font-size:1.05rem;display:block;margin-bottom:6px">Kilo Modülü: Yayımlanan STEP Çalışmalarıyla Karşılaştırma</strong>
+              <div class="table-wrap" style="max-height:460px;overflow-y:auto"><table class="clean-table" id="tbl-dogrulama"></table></div>
+            </div>
+
+            <div id="spanel-anomali" class="white-card" style="display:none">
+              <strong style="font-size:1.05rem;display:block;margin-bottom:6px">Makale Verisinde Tespit Edilen Anomaliler ve Notlar</strong>
+              <div class="table-wrap"><table class="clean-table" id="tbl-anomali"></table></div>
+            </div>
+
+            <div id="spanel-grafikler" style="display:none">
+              <div id="s-gallery" class="gallery-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================== -->
+        <!-- TAB 5 · HAKKINDA                                                   -->
+        <!-- ================================================================== -->
+        <section id="tab-hakkinda" class="tab-pane">
+          <div class="bento-2">
+            <div class="col-stack">
+              <div>
+                <h1 class="page-title">Proje Hakkında</h1>
+                <p class="page-sub">Her sekmenin hangi veriyi ve yöntemi kullandığının sade özeti.</p>
+              </div>
+
+              <div class="white-card">
+                <div class="table-wrap">
+                  <table class="clean-table">
+                    <thead><tr><th>Sekme / Çıktı</th><th>Niteliği ve Kaynağı</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>1 · Ön Kontrol</strong></td><td>Ozempic ve Wegovy FDA/EMA prospektüs kuralları. <code>GENEL</code> yazan eşikler yaygın klinik sınırlardır.</td></tr>
+                      <tr><td><strong>1 · Kilo Tahmini</strong></td><td>Gerçek NHANES hasta profilleri + STEP klinik çalışmalarına göre kalibre edilmiş <strong>simülasyon</strong>.</td></tr>
+                      <tr><td><strong>2 · Dijital İğne</strong></td><td>14 çalışmanın 37 kolundan öğrenilen model. <strong>Grup ortalaması</strong> verir, kişiye özel değildir.</td></tr>
+                      <tr><td><strong>3 · Foto ile İstek</strong></td><td>FoodPics veri setindeki yaklaşık 1 milyon gerçek insan puanıyla eğitilmiş CLIP yapay zekâ modeli.</td></tr>
+                      <tr><td><strong>3 · Semaglutid Senaryosu</strong></td><td><strong>Varsayım:</strong> İstek puanının enerji alımı azalması kadar (−%24 / −%35) düştüğünü varsayar.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <aside class="blue-hero-card">
+              <div>
+                <h2 style="margin:0;font-size:1.35rem">Sık Sorulan İki Nokta</h2>
+                <div class="frost-box" style="margin-top:14px;display:flex;flex-direction:column;gap:12px;font-size:0.95rem;line-height:1.6">
+                  <div>
+                    <strong>1. Kilo Tahmini ve Dijital İğne neden biraz farklı sayı verebilir?</strong><br/>
+                    1. sekme 3 STEP çalışmasına kalibre edilen cinsiyetli bir formül kullanır; 2. sekme ise 14 farklı klinik çalışmadan (SUSTAIN + STEP) öğrenilen doz-düzey-etki modelini kullanır.
+                  </div>
+                  <div>
+                    <strong>2. Foto sekmesi neden kilo tahminine eklenmiyor?</strong><br/>
+                    STEP çalışmalarındaki kilo kaybı zaten iştah azalmasını içinde barındırır; bunu tekrar eklemek aynı etkiyi iki kez saymak olurdu.
+                  </div>
+                </div>
+              </div>
+
+              <div class="white-note-box">
+                <strong style="color:var(--blue-ink)">Klinik Sorumluluk Reddi:</strong> Bu uygulama eğitim ve akademik araştırma amaçlı geliştirilmiştir. Hiçbir çıktı tıbbi tanı, reçete veya doz önerisi yerine geçmez. Tüm tedavi kararları hekime aittir.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR FULLSCREEN CHARTS -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px">
+        <strong id="lb-title" style="font-size:1.1rem"></strong>
+        <button id="lb-close" class="btn-primary-dark" style="min-height:40px;padding:8px 18px">Kapat ✕</button>
+      </div>
+      <img id="lb-img" src="" alt="Büyütülmüş grafik" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // HELPERS & ACCESSIBILITY
+    // =========================================================================
+    const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:7860" : "";
+    const apiUrl = (path) => `${API_BASE}${path}`;
+    setInterval(() => { fetch(apiUrl("/api/ping"), { method: "POST" }).catch(() => {}); }, 5000);
+
+    const fmt = (n, d = 1, sign = false) => {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return "—";
+      const s = (sign && n > 0 ? "+" : "") + Number(n).toFixed(d);
+      return s.replace(".", ",").replace("-", "−");
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Large Text Toggle (persisted)
+    const btnLarge = document.getElementById("btn-large-text");
+    function setLargeText(on) {
+      document.documentElement.classList.toggle("large-text", on);
+      btnLarge.classList.toggle("active", on);
+      btnLarge.textContent = on ? "A− Normal Yazı" : "A+ Yazıyı Büyüt";
+      try { localStorage.setItem("semaglutid_large_text", on ? "1" : "0"); } catch {}
+    }
+    btnLarge.addEventListener("click", () => setLargeText(!document.documentElement.classList.contains("large-text")));
+    try { if (localStorage.getItem("semaglutid_large_text") === "1") setLargeText(true); } catch {}
+
+    // Main Tab Switcher
+    let sonuclarYuklendi = false;
+    function openTab(tab) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+      document.querySelectorAll(".nav-btn, .rail-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "igne" && !igneState.loaded) fetchIgne();
+      if (tab === "sonuclar" && !sonuclarYuklendi) fetchSonuclar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+
+    // =========================================================================
+    // REUSABLE ELDER-FRIENDLY TICK-COLUMN SLIDER COMPONENT
+    // =========================================================================
+    function createTickControl(containerId, opts) {
+      // opts: { label, hint, unit, min, max, step, value, theme ('light'|'dark'|'card'), checkable, enabled, onChange, onToggle }
+      const el = document.getElementById(containerId);
+      const decimals = opts.step < 1 ? 1 : 0;
+      const numTicks = 30;
+      let curVal = opts.value;
+      let isEnabled = opts.enabled !== false;
+
+      el.innerHTML = `
+        <div class="slider-head">
+          <div class="slider-label">
+            ${opts.checkable ? `<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" class="en-chk" ${isEnabled ? "checked" : ""} style="width:17px;height:17px;accent-color:#2980E0"/> ${opts.label}</label>` : opts.label}
+            ${opts.hint ? `<span class="slider-hint">${opts.hint}</span>` : ""}
+          </div>
+          <div class="stepper-row">
+            <button type="button" class="step-btn btn-dec" aria-label="Azalt">−</button>
+            <input type="number" class="val-input" min="${opts.min}" max="${opts.max}" step="${opts.step}" value="${curVal}" />
+            <span style="font-size:0.82rem;opacity:0.82;font-weight:600">${opts.unit}</span>
+            <button type="button" class="step-btn btn-inc" aria-label="Artır">+</button>
+          </div>
+        </div>
+        <div class="tick-slider"></div>
+        <div class="slider-bounds">
+          <span>${fmt(opts.min, decimals)} ${opts.unit}</span>
+          <span>${fmt((opts.min + opts.max) / 2, decimals)}</span>
+          <span>${fmt(opts.max, decimals)} ${opts.unit}</span>
+        </div>
+      `;
+
+      const track = el.querySelector(".tick-slider");
+      const inp = el.querySelector(".val-input");
+      const chk = el.querySelector(".en-chk");
+      const cols = [];
+      for (let i = 0; i < numTicks; i++) {
+        const d = document.createElement("div");
+        d.className = "tick-col";
+        track.appendChild(d);
+        cols.push(d);
+      }
+
+      function paint() {
+        const ratio = Math.max(0, Math.min(1, (curVal - opts.min) / (opts.max - opts.min)));
+        const idx = Math.round(ratio * (numTicks - 1));
+        el.style.opacity = isEnabled ? "1" : "0.52";
+        cols.forEach((c, i) => {
+          const dist = Math.abs(i - idx);
+          let h = i % 5 === 0 ? 18 : 11;
+          if (i === idx) h = 32;
+          else if (dist === 1) h = 25;
+          else if (dist === 2) h = 19;
+          c.style.height = `${h}px`;
+          const filled = i <= idx;
+          if (opts.theme === "light") {
+            c.style.backgroundColor = i === idx ? "#FFFFFF" : filled ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.28)";
+          } else if (opts.theme === "dark") {
+            c.style.backgroundColor = i === idx ? "#7ED0FF" : filled ? "#4DA9F6" : "rgba(255,255,255,0.22)";
+          } else {
+            c.style.backgroundColor = i === idx ? "#151A24" : filled ? "#2980E0" : "#D6E5F5";
+          }
+        });
+      }
+
+      function setValue(v, fire = true) {
+        let clamped = Math.max(opts.min, Math.min(opts.max, Math.round(v / opts.step) * opts.step));
+        clamped = Number(clamped.toFixed(decimals));
+        curVal = clamped;
+        inp.value = clamped;
+        if (opts.checkable && !isEnabled && fire) {
+          isEnabled = true;
+          if (chk) chk.checked = true;
+          if (opts.onToggle) opts.onToggle(true);
+        }
+        paint();
+        if (fire && opts.onChange) opts.onChange(curVal);
+      }
+
+      el.querySelector(".btn-dec").addEventListener("click", () => setValue(curVal - opts.step));
+      el.querySelector(".btn-inc").addEventListener("click", () => setValue(curVal + opts.step));
+      inp.addEventListener("change", () => {
+        const v = parseFloat(inp.value);
+        if (!Number.isNaN(v)) setValue(v);
+      });
+      if (chk) {
+        chk.addEventListener("change", () => {
+          isEnabled = chk.checked;
+          paint();
+          if (opts.onToggle) opts.onToggle(isEnabled);
+        });
+      }
+
+      let dragging = false;
+      const fromPointer = (e) => {
+        const r = track.getBoundingClientRect();
+        const t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        setValue(opts.min + t * (opts.max - opts.min));
+      };
+      track.addEventListener("pointerdown", e => { dragging = true; track.setPointerCapture(e.pointerId); fromPointer(e); });
+      track.addEventListener("pointermove", e => { if (dragging) fromPointer(e); });
+      track.addEventListener("pointerup", () => { dragging = false; });
+      track.addEventListener("pointercancel", () => { dragging = false; });
+
+      paint();
+      return {
+        setValue: (v) => setValue(v, false),
+        setEnabled: (en) => { isEnabled = en; if (chk) chk.checked = en; paint(); },
+        getValue: () => curVal,
+      };
+    }
+
+    // =========================================================================
+    // REUSABLE INTERACTIVE SVG LINE CHART ENGINE
+    // =========================================================================
+    function renderLineChart(svgId, cfg) {
+      // cfg: { series: [{x, y, y2?, lo?, hi?}], hoverX, onHover, yFmt, xFmt, unitSuffix, mainColor, bandColor }
+      const svg = document.getElementById(svgId);
+      const pts = cfg.series;
+      if (!pts || !pts.length) {
+        svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#8A93A2" font-size="13">${cfg.emptyText || "Grafik verisi yok"}</text>`;
+        return;
+      }
+      const vb = svg.getAttribute("viewBox").split(" ").map(Number);
+      const W = vb[2], H = vb[3];
+      const padL = 42, padR = 16, padT = 32, padB = 26;
+
+      const allY = [];
+      pts.forEach(p => {
+        allY.push(p.y);
+        if (p.y2 !== undefined && p.y2 !== null) allY.push(p.y2);
+        if (p.lo !== undefined && p.lo !== null) allY.push(p.lo);
+        if (p.hi !== undefined && p.hi !== null) allY.push(p.hi);
+      });
+      if (cfg.includeZero) allY.push(0);
+      let minY = Math.min(...allY), maxY = Math.max(...allY);
+      const span = maxY - minY || 1;
+      minY -= span * 0.08;
+      maxY += span * 0.1;
+
+      const minX = pts[0].x, maxX = pts[pts.length - 1].x;
+      const sx = x => padL + ((x - minX) / (maxX - minX || 1)) * (W - padL - padR);
+      const sy = y => padT + ((maxY - y) / (maxY - minY || 1)) * (H - padT - padB);
+
+      const lineD = arr => arr.map((p, i) => `${i === 0 ? "M" : "L"} ${sx(p.x).toFixed(1)} ${sy(p.val).toFixed(1)}`).join(" ");
+
+      let bandSvg = "";
+      if (pts[0].lo !== undefined && pts[0].hi !== undefined) {
+        const top = pts.map(p => `${sx(p.x).toFixed(1)},${sy(p.hi).toFixed(1)}`).join(" L ");
+        const bot = pts.slice().reverse().map(p => `${sx(p.x).toFixed(1)},${sy(p.lo).toFixed(1)}`).join(" L ");
+        bandSvg = `<path d="M ${top} L ${bot} Z" fill="${cfg.bandColor || "rgba(41,128,224,0.16)"}"/>`;
+      }
+
+      let stepSvg = "";
+      if (pts[0].step !== undefined) {
+        const dStep = pts.map((p, i) => {
+          const x0 = sx(p.x), y0 = sy(p.step);
+          if (i === 0) return `M ${x0.toFixed(1)} ${y0.toFixed(1)}`;
+          return `H ${x0.toFixed(1)} V ${y0.toFixed(1)}`;
+        }).join(" ");
+        stepSvg = `<path d="${dStep}" fill="none" stroke="rgba(41,128,224,0.32)" stroke-width="1.6"/>`;
+      }
+
+      const secSvg = pts[0].y2 !== undefined && pts[0].y2 !== null
+        ? `<path d="${lineD(pts.map(p => ({ x: p.x, val: p.y2 })))}" fill="none" stroke="#B7C0CE" stroke-width="2" stroke-dasharray="5 4"/>`
+        : "";
+
+      const mainSvg = `<path d="${lineD(pts.map(p => ({ x: p.x, val: p.y })))}" fill="none" stroke="${cfg.mainColor || "#151A24"}" stroke-width="2.6" stroke-linecap="round"/>`;
+
+      // Hover point
+      const hoverIdx = Math.max(0, Math.min(pts.length - 1, cfg.hoverIdx ?? Math.floor(pts.length * 0.45)));
+      const hp = pts[hoverIdx];
+      const hx = sx(hp.x), hy = sy(hp.y);
+      const tipText = cfg.tipFmt ? cfg.tipFmt(hp) : `Hf ${hp.x} · ${fmt(hp.y, 1)}`;
+      const tipW = Math.max(92, tipText.length * 6.8 + 18);
+      const tipX = Math.max(tipW / 2 + 4, Math.min(W - tipW / 2 - 4, hx));
+
+      const yTicks = [maxY, (maxY + minY) / 2, minY];
+      const xTicks = [minX, Math.round((minX + maxX) / 2), maxX];
+
+      svg.innerHTML = `
+        ${yTicks.map(v => `
+          <line x1="${padL}" y1="${sy(v).toFixed(1)}" x2="${W - padR}" y2="${sy(v).toFixed(1)}" stroke="#ECE9E1" stroke-width="1"/>
+          <text x="${padL - 7}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" fill="#7D8696" font-size="11">${cfg.yTickFmt ? cfg.yTickFmt(v) : fmt(v, 0)}</text>
+        `).join("")}
+        ${cfg.includeZero && minY < 0 && maxY > 0 ? `<line x1="${padL}" y1="${sy(0).toFixed(1)}" x2="${W - padR}" y2="${sy(0).toFixed(1)}" stroke="#C8C4B8" stroke-width="1.2"/>` : ""}
+        ${bandSvg}
+        ${stepSvg}
+        ${secSvg}
+        ${mainSvg}
+        <line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${hx.toFixed(1)}" y2="${H - padB}" stroke="#2980E0" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="7" fill="rgba(41,128,224,0.22)"/>
+        <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4.2" fill="#fff" stroke="#185BB5" stroke-width="2.5"/>
+        <g transform="translate(${tipX.toFixed(1)}, ${Math.max(15, hy - 18).toFixed(1)})">
+          <rect x="${(-tipW / 2).toFixed(1)}" y="-13" width="${tipW.toFixed(1)}" height="23" rx="11.5" fill="#151A24"/>
+          <text x="0" y="2.5" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">${tipText}</text>
+        </g>
+        ${xTicks.map(x => `
+          <text x="${sx(x).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${x === maxX ? '#151A24' : '#7D8696'}" font-size="11" font-weight="${x === maxX ? '700' : '400'}">${x}. hafta</text>
+        `).join("")}
+        <rect class="hit-layer" x="${padL}" y="${padT}" width="${W - padL - padR}" height="${H - padT - padB}" fill="transparent" style="cursor:crosshair"/>
+      `;
+
+      const hit = svg.querySelector(".hit-layer");
+      const handle = (e) => {
+        const rect = svg.getBoundingClientRect();
+        const rx = ((e.clientX - rect.left) / rect.width) * W;
+        const frac = Math.max(0, Math.min(1, (rx - padL) / (W - padL - padR)));
+        const ni = Math.round(frac * (pts.length - 1));
+        if (ni !== hoverIdx && cfg.onHover) cfg.onHover(ni);
+      };
+      hit.addEventListener("pointermove", handle);
+      hit.addEventListener("pointerdown", handle);
+    }
+
+    // =========================================================================
+    // TAB 1 · HASTA LOGIC
+    // =========================================================================
+    const EH_META = [
+      { id: "mtk", label: "Kendisinde/ailesinde medüller tiroid kanseri ya da MEN 2", tag: "Engel" },
+      { id: "alerji", label: "Semaglutide ciddi alerji", tag: "Engel" },
+      { id: "gebe", label: "Gebelik / kanda beta-hCG pozitif", tag: "Engel" },
+      { id: "emzirme", label: "Emzirme", tag: "Engel" },
+      { id: "tip1", label: "Tip 1 diyabet", tag: "Engel" },
+      { id: "gebelik_plani", label: "2 ay içinde gebelik planı", tag: "Hekim" },
+      { id: "pankreatit", label: "Geçirilmiş pankreatit", tag: "Hekim" },
+      { id: "gastroparezi", label: "Ağır mide boşalma sorunu (gastroparezi)", tag: "Hekim" },
+      { id: "nyha4", label: "İleri kalp yetmezliği (NYHA IV)", tag: "Hekim" },
+      { id: "retinopati", label: "Diyabete bağlı göz hasarı (retinopati)", tag: "Hekim" },
+      { id: "insulin_su", label: "İnsülin ya da sülfonilüre kullanımı", tag: "Hekim" },
+    ];
+    const KAN_META = [
+      { id: "hba1c", label: "HbA1c", hint: "3 aylık kan şekeri", unit: "%", min: 4.0, max: 14.0, step: 0.1, def: 5.8 },
+      { id: "egfr", label: "eGFR", hint: "Böbrek süzme hızı", unit: "mL/dk", min: 10, max: 130, step: 1, def: 92 },
+      { id: "kalsitonin", label: "Kalsitonin", hint: "Tiroid belirteci", unit: "ng/L", min: 0, max: 100, step: 1, def: 4 },
+      { id: "lipaz", label: "Lipaz", hint: "Pankreas enzimi", unit: "U/L", min: 10, max: 300, step: 2, def: 40 },
+      { id: "lipaz_ust", label: "Lipaz Üst Sınırı", hint: "Rapordaki sınır", unit: "U/L", min: 30, max: 120, step: 2, def: 60 },
+    ];
+
+    const hState = {
+      cinsiyet: "Kadın",
+      yas: 46,
+      boy: 165,
+      kilo: 104,
+      diyabet: "Hayır",
+      doz: 2.4,
+      unit: "pct",
+      rtab: "ozet",
+      hoverIdx: 27,
+      eh: Object.fromEntries(EH_META.map(q => [q.id, "Hayır"])),
+      kan: { hba1c: 5.8, egfr: 92, kalsitonin: 4, lipaz: 40, lipaz_ust: 60 },
+      kanOn: { hba1c: true, egfr: true, kalsitonin: true, lipaz: true, lipaz_ust: true },
+      lastResp: null,
+    };
+
+    let hTimer = null;
+    function scheduleHasta() {
+      clearTimeout(hTimer);
+      hTimer = setTimeout(fetchHasta, 70);
+    }
+
+    const hCtrlKilo = createTickControl("ctrl-h-kilo", { label: "Kilo", unit: "kg", min: 40, max: 180, step: 1, value: 104, theme: "light", onChange: v => { hState.kilo = v; scheduleHasta(); } });
+    const hCtrlBoy = createTickControl("ctrl-h-boy", { label: "Boy", unit: "cm", min: 135, max: 205, step: 1, value: 165, theme: "light", onChange: v => { hState.boy = v; scheduleHasta(); } });
+    const hCtrlYas = createTickControl("ctrl-h-yas", { label: "Yaş", unit: "yıl", min: 14, max: 90, step: 1, value: 46, theme: "dark", onChange: v => { hState.yas = v; scheduleHasta(); } });
+
+    const hKanCtrls = {};
+    function initHastaKan() {
+      const wrap = document.getElementById("h-kan-list");
+      wrap.innerHTML = "";
+      KAN_META.forEach(m => {
+        const box = document.createElement("div");
+        box.className = "slider-box on-white";
+        box.id = `ctrl-h-kan-${m.id}`;
+        wrap.appendChild(box);
+        hKanCtrls[m.id] = createTickControl(box.id, {
+          label: m.label, hint: m.hint, unit: m.unit, min: m.min, max: m.max, step: m.step,
+          value: hState.kan[m.id], theme: "card", checkable: true, enabled: hState.kanOn[m.id],
+          onChange: v => { hState.kan[m.id] = v; scheduleHasta(); },
+          onToggle: en => { hState.kanOn[m.id] = en; scheduleHasta(); },
+        });
+      });
+    }
+
+    function initHastaOyku() {
+      const wrap = document.getElementById("h-oyku-list");
+      wrap.innerHTML = "";
+      EH_META.forEach(q => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;background:#F8F8F5;border:1px solid #ECEAE2;flex-wrap:wrap";
+        const tagBg = q.tag === "Engel" ? "background:var(--danger-bg);color:var(--danger-ink)" : "background:var(--blue-soft);color:var(--blue-ink)";
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px">
+            <span class="badge-pill" style="${tagBg}">${q.tag}</span>
+            <span style="font-size:0.9rem;color:var(--ink)">${q.label}</span>
+          </div>
+          <div style="display:flex;gap:5px" data-eh-grp="${q.id}">
+            ${["Hayır", "Evet", "Bilinmiyor"].map(opt => `<button type="button" class="eh-opt" data-eh="${q.id}" data-v="${opt}" style="min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #DCDAD1;background:#fff;font-size:0.84rem;font-weight:600;cursor:pointer">${opt}</button>`).join("")}
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+      wrap.addEventListener("click", e => {
+        const btn = e.target.closest(".eh-opt");
+        if (!btn) return;
+        hState.eh[btn.dataset.eh] = btn.dataset.v;
+        paintOykuPills();
+        scheduleHasta();
+      });
+    }
+
+    function paintOykuPills() {
+      let evet = 0;
+      document.querySelectorAll(".eh-opt").forEach(b => {
+        const cur = hState.eh[b.dataset.eh];
+        const act = cur === b.dataset.v;
+        if (act && b.dataset.v === "Evet") evet++;
+        if (act && b.dataset.v === "Evet") { b.style.background = "#C84B37"; b.style.color = "#fff"; b.style.borderColor = "#C84B37"; }
+        else if (act && b.dataset.v === "Hayır") { b.style.background = "#151A24"; b.style.color = "#fff"; b.style.borderColor = "#151A24"; }
+        else if (act) { b.style.background = "#2980E0"; b.style.color = "#fff"; b.style.borderColor = "#2980E0"; }
+        else { b.style.background = "#fff"; b.style.color = "#4B5565"; b.style.borderColor = "#DCDAD1"; }
+      });
+      const bdg = document.getElementById("h-oyku-badge");
+      bdg.textContent = evet;
+      bdg.style.background = evet > 0 ? "#C84B37" : "#E5E8EE";
+      bdg.style.color = evet > 0 ? "#fff" : "#3A4354";
+    }
+
+    function paintHastaChoiceGroups() {
+      document.querySelectorAll("#h-cins-grp .choice-btn").forEach(b => b.classList.toggle("active", b.dataset.v === hState.cinsiyet));
+      document.querySelectorAll("#h-dyb-grp .choice-btn").forEach(b => b.classList.toggle("active", b.dataset.v === hState.diyabet));
+      const doses = hState.diyabet === "Evet" ? [0.0, 1.0, 2.4] : [0.0, 2.4];
+      if (!doses.includes(hState.doz)) hState.doz = 2.4;
+      const dGrp = document.getElementById("h-doz-grp");
+      dGrp.innerHTML = doses.map(d => {
+        const lbl = d === 0 ? "Plasebo (0)" : `${fmt(d, 1)} mg`;
+        return `<button class="choice-btn ${d === hState.doz ? "active" : ""}" data-v="${d}">${lbl}</button>`;
+      }).join("");
+    }
+
+    function renderDots(elId, prob) {
+      const filled = Math.round((prob || 0) * 10);
+      document.getElementById(elId).innerHTML = Array.from({ length: 10 }, (_, i) =>
+        `<span class="dot-cell ${i < filled ? "on" : ""}"></span>`
+      ).join("");
+    }
+
+    function drawHastaChart() {
+      const r = hState.lastResp;
+      if (!r || !r.seri || !r.seri.length) {
+        renderLineChart("h-chart", { series: [], emptyText: r?.sim_hata || "Simülasyon devre dışı" });
+        return;
+      }
+      const isPct = hState.unit === "pct";
+      const series = r.seri.map(p => ({
+        x: p.hafta,
+        y: isPct ? p.ilac : p.kg,
+        y2: isPct ? p.plasebo : p.plasebo_kg,
+        lo: isPct ? p.alt80 : hState.kilo * (1 + p.alt80 / 100),
+        hi: isPct ? p.ust80 : hState.kilo * (1 + p.ust80 / 100),
+      }));
+      renderLineChart("h-chart", {
+        series,
+        hoverIdx: hState.hoverIdx,
+        includeZero: isPct,
+        yTickFmt: v => isPct ? `%${Math.round(v)}` : `${Math.round(v)}`,
+        tipFmt: p => isPct ? `${p.x}. hf · %${fmt(p.y, 1)}` : `${p.x}. hf · ${fmt(p.y, 1)} kg`,
+        onHover: ni => { hState.hoverIdx = ni; drawHastaChart(); },
+      });
+    }
+
+    function renderHastaRightBody() {
+      const r = hState.lastResp;
+      if (!r) return;
+      const body = document.getElementById("hr-body");
+      if (hState.rtab === "ozet") {
+        if (r.sim) {
+          body.innerHTML = `
+            <p style="margin:0 0 10px"><strong>${hState.cinsiyet}, ${hState.yas} yaş (BMI ${fmt(r.bmi, 1)})</strong> profilinde haftalık <strong>${hState.doz === 0 ? "plasebo" : fmt(hState.doz, 1) + " mg"}</strong> ile 68. haftada beklenen ortalama kilo değişimi <strong>%${fmt(r.sim.ortalama, 1)}</strong> (yaklaşık ${fmt(r.sim.kg_degisim, 0, true)} kg) düzeyindedir.</p>
+            <p style="margin:0;opacity:0.9">Benzer 10 kişiden 8'inde sonuç <strong>%${fmt(r.sim.alt80, 0, true)}</strong> ile <strong>%${fmt(r.sim.ust80, 0, true)}</strong> arasında beklenir. En az %10 kilo verme olasılığı <strong>%${Math.round(r.sim.p10 * 100)}</strong>.</p>
+          `;
+        } else {
+          body.innerHTML = `<p style="margin:0 0 8px"><strong>${r.karar}</strong></p><p style="margin:0">${r.sim_hata || ""}</p>`;
+        }
+      } else {
+        let html = `<div style="font-weight:700;margin-bottom:8px">${r.karar}</div>`;
+        if (!r.bulgular.length) {
+          html += `<p style="margin:0;opacity:0.92">Girilen öykü ve kan tahlillerinde bilinen bir kontrendikasyon ya da hekim uyarısı bulunmadı.</p>`;
+        } else {
+          html += r.bulgular.map(b => `<div style="background:rgba(255,255,255,0.16);padding:8px 10px;border-radius:12px;margin-bottom:6px;font-size:0.86rem"><strong>${b.duzey}:</strong> ${b.mesaj} <span style="opacity:0.8">(${b.kaynak})</span></div>`).join("");
+        }
+        if (r.eksik.length) {
+          html += `<div style="margin-top:8px;font-size:0.84rem;opacity:0.9"><strong>Yanıtlanmayan sorular:</strong> ${r.eksik.join(", ")}</div>`;
+        }
+        body.innerHTML = html;
+      }
+    }
+
+    async function fetchHasta() {
+      paintHastaChoiceGroups();
+      const kanPayload = {};
+      let activeKan = 0;
+      KAN_META.forEach(m => {
+        if (hState.kanOn[m.id]) { kanPayload[m.id] = hState.kan[m.id]; activeKan++; }
+        else kanPayload[m.id] = null;
+      });
+      document.getElementById("h-kan-badge").textContent = activeKan;
+
+      try {
+        const res = await fetch(apiUrl("/api/hasta"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cinsiyet: hState.cinsiyet,
+            yas: hState.yas,
+            boy: hState.boy,
+            kilo: hState.kilo,
+            diyabet: hState.diyabet,
+            doz: hState.doz,
+            eh: hState.eh,
+            kan: kanPayload,
+          }),
+        });
+        if (!res.ok) return;
+        const r = await res.json();
+        hState.lastResp = r;
+
+        // BMI bar pointer (18..50)
+        const bmiRatio = Math.max(0.03, Math.min(0.97, (r.bmi - 18) / (50 - 18)));
+        document.getElementById("h-bmi-ptr").style.left = `${(bmiRatio * 100).toFixed(1)}%`;
+        const bmiAd = r.bmi < 18.5 ? "Zayıf" : r.bmi < 25 ? "Normal" : r.bmi < 30 ? "Fazla Kilolu" : "Obez";
+        document.getElementById("h-bmi-label").textContent = `BMI ${fmt(r.bmi, 1)} · ${bmiAd}`;
+
+        // Hero + KPIs
+        if (r.sim) {
+          document.getElementById("h-hero-pct").textContent = fmt(r.sim.ortalama, 1);
+          document.getElementById("h-hero-kg").innerHTML = `<strong>≈ ${fmt(r.sim.kg_degisim, 0, true)} kg (${Math.round(hState.kilo)} → ${Math.round(r.sim.hedef_kg)} kg)</strong>`;
+          document.getElementById("h-hero-range").textContent = `10 kişiden 8'i: %${fmt(r.sim.alt80, 0, true)} ile %${fmt(r.sim.ust80, 0, true)}`;
+          document.getElementById("h-hero-sub").textContent = `68. hafta · ${hState.doz === 0 ? "Plasebo" : fmt(hState.doz, 1) + " mg"} · ${hState.diyabet === "Evet" ? "Tip 2 diyabetli" : "Diyabetsiz"}`;
+
+          document.getElementById("h-p5").textContent = `%${Math.round(r.sim.p5 * 100)}`;
+          document.getElementById("h-p10").textContent = `%${Math.round(r.sim.p10 * 100)}`;
+          renderDots("h-dots-p5", r.sim.p5);
+          renderDots("h-dots-p10", r.sim.p10);
+
+          const isPct = hState.unit === "pct";
+          document.getElementById("h-curve-val").textContent = isPct ? `%${fmt(r.sim.ortalama, 1)}` : `${fmt(r.sim.hedef_kg, 1)} kg`;
+          document.getElementById("h-curve-sub").textContent = isPct ? `Plasebo: %${fmt(r.sim.plasebo_ortalama, 1)}` : `Plasebo: ${fmt(r.sim.plasebo_kg, 1)} kg`;
+        } else {
+          document.getElementById("h-hero-pct").textContent = "—";
+          document.getElementById("h-hero-kg").innerHTML = `<strong>Tahmin gösterilemiyor</strong>`;
+          document.getElementById("h-hero-range").textContent = r.sim_hata || "";
+          document.getElementById("h-p5").textContent = "—";
+          document.getElementById("h-p10").textContent = "—";
+          renderDots("h-dots-p5", 0);
+          renderDots("h-dots-p10", 0);
+          document.getElementById("h-curve-val").textContent = "—";
+          document.getElementById("h-curve-sub").textContent = r.sim_hata || "";
+        }
+
+        // Clinical Checks Feed
+        const feed = document.getElementById("h-feed");
+        const list = r.bulgular.length ? r.bulgular.slice(0, 4) : [
+          { duzey: "OK", mesaj: "Prospektüste engel (kontrendikasyon) yok", kaynak: "FDA / EMA kontrolü", jump: "oyku" },
+          { duzey: "OK", mesaj: "Kan değerleri güvenli aralıkta", kaynak: "HbA1c · eGFR · Kalsitonin · Lipaz", jump: "kan" },
+          { duzey: "OK", mesaj: `BMI ${fmt(r.bmi, 1)} hesaplandı`, kaynak: "Temel vücut ölçüleri", jump: "temel" },
+        ];
+        feed.innerHTML = list.map(b => {
+          const jump = b.jump || (b.mesaj.match(/HbA1c|eGFR|Kalsitonin|Lipaz/i) ? "kan" : "oyku");
+          const icBg = b.duzey === "ENGEL" ? "#B34331" : b.duzey === "HEKIM" ? "#C7761A" : "#1D64BF";
+          const icTxt = b.duzey === "ENGEL" ? "!" : b.duzey === "HEKIM" ? "⚠" : "✓";
+          const pStyle = b.duzey === "ENGEL" ? "background:var(--danger-bg);color:var(--danger-ink)"
+            : b.duzey === "HEKIM" ? "background:var(--warn-bg);color:var(--warn-ink)"
+            : "background:var(--blue-soft);color:var(--blue-ink)";
+          const pTxt = b.duzey === "ENGEL" ? "Engel" : b.duzey === "HEKIM" ? "Hekim" : b.duzey === "BILGI" ? "Bilgi" : "Uygun";
+          return `
+            <div class="feed-row" data-hjump="${jump}">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div class="feed-icon" style="background:${icBg}">${icTxt}</div>
+                <div style="min-width:0">
+                  <div style="font-size:0.88rem;font-weight:600;color:var(--ink)">${b.mesaj}</div>
+                  <div style="font-size:0.78rem;color:var(--muted)">${b.kaynak}</div>
+                </div>
+              </div>
+              <span class="badge-pill" style="${pStyle}">${pTxt}</span>
+            </div>
+          `;
+        }).join("");
+
+        // Right Luminous Blue Card
+        const rc = document.getElementById("h-right-card");
+        rc.classList.remove("status-warn", "status-danger");
+        if (r.durum === "hekim") rc.classList.add("status-warn");
+        if (r.durum === "engel") rc.classList.add("status-danger");
+
+        document.getElementById("hr-title").textContent = `${hState.cinsiyet} · ${hState.yas} Yaş`;
+        document.getElementById("hr-sub").textContent = `${hState.boy} cm · ${hState.kilo} kg · BMI ${fmt(r.bmi, 1)}`;
+        document.getElementById("hr-icon").textContent = r.durum === "engel" ? "⛔" : r.durum === "hekim" ? "⚠" : "✓";
+        document.getElementById("hr-kg").textContent = r.sim ? `${Math.round(r.sim.hedef_kg)} kg` : "Durduruldu";
+        document.getElementById("hr-diff").textContent = r.sim ? `${fmt(r.sim.kg_degisim, 0, true)} kg` : "";
+        document.getElementById("hr-bmi").textContent = fmt(r.bmi, 1);
+        document.getElementById("hr-arc").style.strokeDashoffset = (126 * (1 - bmiRatio)).toFixed(1);
+        document.getElementById("hr-pill-ctrl").textContent = r.durum === "engel" ? "⛔ Engel Var" : r.durum === "hekim" ? "⚠ Hekim Görüşü" : r.durum === "eksik" ? "Eksik Bilgi" : "✓ Engel Yok";
+        document.getElementById("hr-pill-sim").textContent = r.sim ? `${hState.diyabet === "Evet" ? "STEP 2" : "STEP 1"} · 68 Hafta` : "Simülasyon Kapalı";
+
+        renderHastaRightBody();
+        drawHastaChart();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // Tab 1 UI events
+    function setHastaSub(sub) {
+      ["temel", "kan", "oyku"].forEach(s => {
+        document.getElementById(`hpanel-${s}`).style.display = s === sub ? (s === "temel" ? "grid" : "block") : "none";
+      });
+      document.querySelectorAll("[data-hsub]").forEach(b => b.classList.toggle("active", b.dataset.hsub === sub));
+    }
+    document.querySelectorAll("[data-hsub]").forEach(b => b.addEventListener("click", () => setHastaSub(b.dataset.hsub)));
+    document.getElementById("h-feed").addEventListener("click", e => {
+      const r = e.target.closest("[data-hjump]");
+      if (r) setHastaSub(r.dataset.hjump);
+    });
+    document.getElementById("h-cins-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      hState.cinsiyet = b.dataset.v; scheduleHasta();
+    });
+    document.getElementById("h-dyb-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      hState.diyabet = b.dataset.v; scheduleHasta();
+    });
+    document.getElementById("h-doz-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      hState.doz = parseFloat(b.dataset.v); scheduleHasta();
+    });
+    document.getElementById("h-unit-btn").addEventListener("click", () => {
+      hState.unit = hState.unit === "pct" ? "kg" : "pct";
+      document.getElementById("h-unit-btn").textContent = hState.unit === "pct" ? "Gösterim: %" : "Gösterim: kg";
+      fetchHasta();
+    });
+    document.querySelectorAll("[data-hrtab]").forEach(b => b.addEventListener("click", () => {
+      hState.rtab = b.dataset.hrtab;
+      document.querySelectorAll("[data-hrtab]").forEach(x => x.classList.toggle("active", x.dataset.hrtab === hState.rtab));
+      renderHastaRightBody();
+    }));
+    document.getElementById("h-all-hayir").addEventListener("click", () => {
+      EH_META.forEach(q => hState.eh[q.id] = "Hayır");
+      paintOykuPills();
+      scheduleHasta();
+    });
+    document.getElementById("h-ornek-btn").addEventListener("click", () => {
+      hState.cinsiyet = "Kadın"; hState.yas = 46; hState.boy = 165; hState.kilo = 104;
+      hState.diyabet = "Hayır"; hState.doz = 2.4;
+      EH_META.forEach(q => hState.eh[q.id] = "Hayır");
+      hState.kan = { hba1c: 5.8, egfr: 92, kalsitonin: 4, lipaz: 40, lipaz_ust: 60 };
+      Object.keys(hState.kanOn).forEach(k => hState.kanOn[k] = true);
+      hCtrlKilo.setValue(104); hCtrlBoy.setValue(165); hCtrlYas.setValue(46);
+      KAN_META.forEach(m => { hKanCtrls[m.id].setValue(hState.kan[m.id]); hKanCtrls[m.id].setEnabled(true); });
+      paintOykuPills();
+      fetchHasta();
+      showToast("Örnek hasta profili dolduruldu.");
+    });
+    document.getElementById("h-reset-btn").addEventListener("click", () => {
+      hState.cinsiyet = "Erkek"; hState.yas = 52; hState.boy = 175; hState.kilo = 98;
+      hState.diyabet = "Evet"; hState.doz = 1.0;
+      EH_META.forEach(q => hState.eh[q.id] = "Hayır");
+      hState.kan = { hba1c: 7.8, egfr: 86, kalsitonin: 5, lipaz: 40, lipaz_ust: 60 };
+      hCtrlKilo.setValue(98); hCtrlBoy.setValue(175); hCtrlYas.setValue(52);
+      KAN_META.forEach(m => { hKanCtrls[m.id].setValue(hState.kan[m.id]); hKanCtrls[m.id].setEnabled(true); });
+      paintOykuPills();
+      fetchHasta();
+      showToast("Tip 2 diyabetli profil (1,0 mg) yüklendi.");
+    });
+    document.getElementById("h-to-igne").addEventListener("click", () => {
+      igneState.boy = hState.boy;
+      igneState.kilo = hState.kilo;
+      if (hState.diyabet === "Evet" || hState.diyabet === "Hayır") igneState.diyabet = hState.diyabet === "Evet";
+      if (hState.kanOn.hba1c && hState.kan.hba1c >= 5 && hState.kan.hba1c <= 14) igneState.hba1c = hState.kan.hba1c;
+      iCtrlBoy.setValue(igneState.boy);
+      iCtrlKilo.setValue(igneState.kilo);
+      iCtrlHba1c.setValue(igneState.hba1c);
+      paintIgneChoices();
+      openTab("igne");
+      fetchIgne();
+      showToast("Hasta bilgileri 2 · Dijital İğne sekmesine aktarıldı.");
+    });
+
+    // =========================================================================
+    // TAB 2 · DİJİTAL İĞNE LOGIC
+    // =========================================================================
+    const igneState = {
+      diyabet: false,
+      boy: 170,
+      kilo: 110,
+      hba1c: 8.2,
+      program: true,
+      takvim: "4",
+      hafta: 68,
+      kendi: "0.25 0.25 0.25 0.25 0.5",
+      atlanan: "",
+      birakma: null,
+      hoverIdx: 27,
+      loaded: false,
+      lastResp: null,
+    };
+
+    let iTimer = null;
+    function scheduleIgne() {
+      clearTimeout(iTimer);
+      iTimer = setTimeout(fetchIgne, 120);
+    }
+
+    const iCtrlBoy = createTickControl("ctrl-i-boy", { label: "Boy", unit: "cm", min: 135, max: 205, step: 1, value: 170, theme: "light", onChange: v => { igneState.boy = v; scheduleIgne(); } });
+    const iCtrlKilo = createTickControl("ctrl-i-kilo", { label: "Kilo", unit: "kg", min: 45, max: 180, step: 1, value: 110, theme: "light", onChange: v => { igneState.kilo = v; scheduleIgne(); } });
+    const iCtrlHafta = createTickControl("ctrl-i-hafta", { label: "Tedavi Süresi", unit: "hafta", min: 4, max: 104, step: 4, value: 68, theme: "light", onChange: v => { igneState.hafta = v; scheduleIgne(); } });
+    const iCtrlHba1c = createTickControl("ctrl-i-hba1c", { label: "Başlangıç HbA1c", hint: "3 aylık şeker", unit: "%", min: 5.5, max: 13.0, step: 0.1, value: 8.2, theme: "light", onChange: v => { igneState.hba1c = v; scheduleIgne(); } });
+
+    function paintIgneChoices() {
+      document.querySelectorAll("#i-dyb-grp .choice-btn").forEach(b => b.classList.toggle("active", (b.dataset.v === "true") === igneState.diyabet));
+      document.querySelectorAll("#i-prg-grp .choice-btn").forEach(b => b.classList.toggle("active", (b.dataset.v === "true") === igneState.program));
+      document.querySelectorAll("#i-tkv-grp .choice-btn").forEach(b => b.classList.toggle("active", b.dataset.v === igneState.takvim));
+      document.getElementById("ctrl-i-hba1c").style.display = igneState.diyabet ? "flex" : "none";
+      document.getElementById("i-kendi-wrap").style.display = igneState.takvim === "kendi" ? "block" : "none";
+    }
+
+    function drawIgneCharts() {
+      const r = igneState.lastResp;
+      if (!r || !r.seri) return;
+      const hi = Math.min(igneState.hoverIdx, r.seri.length - 1);
+      const onHover = ni => { igneState.hoverIdx = ni; drawIgneCharts(); };
+
+      renderLineChart("i-chart-kilo", {
+        series: r.seri.map(p => ({ x: p.hafta, y: p.kilo, y2: p.tam_kilo, lo: p.kilo_alt, hi: p.kilo_ust })),
+        hoverIdx: hi,
+        includeZero: true,
+        yTickFmt: v => `%${Math.round(v)}`,
+        tipFmt: p => `${p.x}. hf · %${fmt(p.y, 1)}`,
+        onHover,
+      });
+
+      renderLineChart("i-chart-ilac", {
+        series: r.seri.map(p => ({ x: p.hafta, y: p.ilac_duzeyi, y2: p.tam_ilac, step: p.doz })),
+        hoverIdx: hi,
+        includeZero: true,
+        mainColor: "#1B64C0",
+        yTickFmt: v => fmt(v, 1),
+        tipFmt: p => `${p.x}. hf · ${fmt(p.y, 2)} mg`,
+        onHover,
+      });
+
+      const a1cCard = document.getElementById("i-hba1c-card");
+      if (igneState.diyabet && r.seri[0].hba1c !== undefined) {
+        a1cCard.style.display = "block";
+        renderLineChart("i-chart-a1c", {
+          series: r.seri.map(p => ({ x: p.hafta, y: p.hba1c, y2: p.tam_hba1c })),
+          hoverIdx: hi,
+          includeZero: true,
+          mainColor: "#185BB5",
+          yTickFmt: v => fmt(v, 1),
+          tipFmt: p => `${p.x}. hf · ${fmt(p.y, 2, true)} puan`,
+          onHover,
+        });
+      } else {
+        a1cCard.style.display = "none";
+      }
+    }
+
+    async function fetchIgne() {
+      paintIgneChoices();
+      const brkRaw = document.getElementById("i-birakma").value.trim();
+      igneState.birakma = brkRaw ? parseInt(brkRaw, 10) : null;
+      igneState.atlanan = document.getElementById("i-atlanan").value.trim();
+      igneState.kendi = document.getElementById("i-kendi").value.trim();
+
+      try {
+        const res = await fetch(apiUrl("/api/igne"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            diyabet: igneState.diyabet,
+            boy: igneState.boy,
+            kilo: igneState.kilo,
+            hba1c: igneState.hba1c,
+            program: igneState.program,
+            takvim: igneState.takvim,
+            hafta: igneState.hafta,
+            kendi: igneState.kendi,
+            atlanan: igneState.atlanan,
+            birakma: igneState.birakma,
+          }),
+        });
+        const r = await res.json();
+        if (!res.ok) { showToast(r.detail || "Girdileri kontrol edin."); return; }
+        igneState.loaded = true;
+        igneState.lastResp = r;
+        const o = r.ozet;
+
+        document.getElementById("i-hero-pct").textContent = fmt(o.son_kilo_pct, 1);
+        document.getElementById("i-hero-kg").innerHTML = `<strong>${Math.round(igneState.kilo)} → ${fmt(o.son_kg, 0)} kg (${fmt(o.kg_fark, 1, true)} kg)</strong>`;
+        document.getElementById("i-hero-hba1c").textContent = igneState.diyabet
+          ? `HbA1c değişimi: ${fmt(o.son_hba1c, 2, true)} puan · BMI ${fmt(o.bmi, 1)}`
+          : `Diyabetsiz · BMI ${fmt(o.bmi, 1)} · ${igneState.program ? "Diyet + egzersizli" : "Programsız"}`;
+        document.getElementById("i-hero-diff").textContent = o.kesinti
+          ? `Kesintisiz takvimde %${fmt(o.kesintisiz_kilo_pct, 1)} (fark: ${fmt(o.kesinti_fark_puan, 1, true)} puan)`
+          : `${o.hafta}. hafta sonu kesintisiz takvim`;
+
+        document.getElementById("i-chart-kilo-badge").textContent = `%${fmt(o.son_kilo_pct, 1)}`;
+        document.getElementById("i-chart-ilac-badge").textContent = `${fmt(o.son_ilac, 2)} mg`;
+        if (o.son_hba1c !== null && o.son_hba1c !== undefined) {
+          document.getElementById("i-chart-a1c-badge").textContent = `${fmt(o.son_hba1c, 2, true)} puan`;
+        }
+
+        document.getElementById("ir-kg").textContent = `${fmt(o.son_kg, 0)} kg`;
+        document.getElementById("ir-pct").textContent = `%${fmt(o.son_kilo_pct, 1)}`;
+        document.getElementById("ir-meta").textContent = `${o.hafta}. hafta · BMI ${fmt(o.bmi, 1)} · İlaç düzeyi ${fmt(o.son_ilac, 2)} mg`;
+
+        const kBox = document.getElementById("ir-kesinti");
+        if (o.kesinti) {
+          kBox.style.display = "block";
+          kBox.innerHTML = `<strong>Kesinti Etkisi:</strong> Kesintisiz takvimde aynı hafta <strong>%${fmt(o.kesintisiz_kilo_pct, 1)}</strong> olurdu (fark: <strong>${fmt(o.kesinti_fark_puan, 1, true)} puan</strong>).`;
+        } else {
+          kBox.style.display = "none";
+        }
+
+        // Table
+        const tbl = document.getElementById("i-table");
+        const cols = ["Hf", "Doz", "Düzey", "Kilo %", "Kilo kg"].concat(igneState.diyabet ? ["HbA1c"] : []);
+        tbl.innerHTML = `
+          <thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+          <tbody>${r.tablo.map(x => `
+            <tr>
+              <td><strong>${x.hafta}</strong></td>
+              <td>${fmt(x.doz, 2)}</td>
+              <td>${fmt(x.ilac_duzeyi, 2)}</td>
+              <td><strong>%${fmt(x.kilo, 1)}</strong></td>
+              <td>${fmt(x.kg, 1)}</td>
+              ${igneState.diyabet ? `<td>${fmt(x.hba1c, 2, true)}</td>` : ""}
+            </tr>`).join("")}
+          </tbody>
+        `;
+
+        document.getElementById("ir-uyarilar").innerHTML = o.uyarilar.map(u =>
+          `<div style="background:rgba(255,255,255,0.16);padding:8px 10px;border-radius:12px">⚠️ ${u}</div>`
+        ).join("");
+
+        drawIgneCharts();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.getElementById("i-dyb-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      igneState.diyabet = b.dataset.v === "true"; scheduleIgne();
+    });
+    document.getElementById("i-prg-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      igneState.program = b.dataset.v === "true"; scheduleIgne();
+    });
+    document.getElementById("i-tkv-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      igneState.takvim = b.dataset.v; scheduleIgne();
+    });
+    ["i-atlanan", "i-birakma", "i-kendi"].forEach(id => {
+      document.getElementById(id).addEventListener("change", scheduleIgne);
+    });
+    document.getElementById("i-demo-skip").addEventListener("click", () => {
+      document.getElementById("i-atlanan").value = "10, 11, 12";
+      document.getElementById("i-birakma").value = "";
+      fetchIgne();
+      showToast("10, 11 ve 12. haftaların atlandığı senaryo simüle edildi.");
+    });
+    document.getElementById("i-to-foto").addEventListener("click", () => {
+      fotoState.boy = igneState.boy;
+      fotoState.kilo = igneState.kilo;
+      fotoState.diyabet = igneState.diyabet;
+      if (["1", "2", "3", "4"].includes(igneState.takvim)) fotoState.takvim = igneState.takvim;
+      fotoState.hafta = igneState.hafta;
+      fCtrlBoy.setValue(fotoState.boy);
+      fCtrlKilo.setValue(fotoState.kilo);
+      fCtrlHafta.setValue(fotoState.hafta);
+      document.querySelectorAll("#f-tkv-grp .choice-btn").forEach(x => x.classList.toggle("active", x.dataset.v === fotoState.takvim));
+      openTab("foto");
+      if (fotoState.bazPuan !== null) scheduleFotoEgri();
+      showToast("Profil, doz takvimi ve süre 3 · Foto sekmesine aktarıldı.");
+    });
+
+    // =========================================================================
+    // TAB 3 · FOTO İLE İSTEK + TEK GRAFİKTE ÇOKLU İLAÇ/DOZ KARŞILAŞTIRMASI
+    // =========================================================================
+    const fotoState = {
+      file: null,
+      cinsiyet: "Kadın",
+      diyet: "Omnivor",
+      yas: 35,
+      boy: 170,
+      kilo: 100,
+      diyabet: false,
+      takvim: "4",
+      hafta: 68,
+      atlanan: "",
+      birakma: null,
+      bazPuan: null,
+      lastFoto: null,
+      lastEgri: null,
+      hoverIdx: 20,
+    };
+
+    const DOZ_RENK = {
+      "4": "#185BB5", // Wegovy 2,4 mg
+      "3": "#3C9AEF", // Ozempic 2 mg
+      "2": "#D4723D", // Ozempic 1 mg
+      "1": "#3C7A57", // Ozempic 0,5 mg
+    };
+
+    let fEgriTimer = null;
+    function scheduleFotoEgri() {
+      if (fotoState.bazPuan === null) return;
+      clearTimeout(fEgriTimer);
+      fEgriTimer = setTimeout(fetchFotoEgri, 90);
+    }
+
+    const fCtrlYas = createTickControl("ctrl-f-yas", { label: "Yaş", unit: "yıl", min: 14, max: 85, step: 1, value: 35, theme: "dark", onChange: v => { fotoState.yas = v; } });
+    const fCtrlBoy = createTickControl("ctrl-f-boy", { label: "Boy", unit: "cm", min: 135, max: 205, step: 1, value: 170, theme: "dark", onChange: v => { fotoState.boy = v; scheduleFotoEgri(); } });
+    const fCtrlKilo = createTickControl("ctrl-f-kilo", { label: "Kilo", unit: "kg", min: 45, max: 180, step: 1, value: 100, theme: "dark", onChange: v => { fotoState.kilo = v; scheduleFotoEgri(); } });
+    const fCtrlHafta = createTickControl("ctrl-f-hafta", { label: "Kullanım Süresi", unit: "hafta", min: 4, max: 104, step: 4, value: 68, theme: "light", onChange: v => { fotoState.hafta = v; scheduleFotoEgri(); } });
+
+    document.getElementById("f-cins-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      fotoState.cinsiyet = b.dataset.v;
+      document.querySelectorAll("#f-cins-grp .choice-btn").forEach(x => x.classList.toggle("active", x.dataset.v === fotoState.cinsiyet));
+    });
+    document.getElementById("f-diyet-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      fotoState.diyet = b.dataset.v;
+      document.querySelectorAll("#f-diyet-grp .choice-btn").forEach(x => x.classList.toggle("active", x.dataset.v === fotoState.diyet));
+    });
+    document.getElementById("f-tkv-grp").addEventListener("click", e => {
+      const b = e.target.closest(".choice-btn"); if (!b) return;
+      fotoState.takvim = b.dataset.v;
+      document.querySelectorAll("#f-tkv-grp .choice-btn").forEach(x => x.classList.toggle("active", x.dataset.v === fotoState.takvim));
+      scheduleFotoEgri();
+    });
+    ["f-atlanan", "f-birakma"].forEach(id => {
+      document.getElementById(id).addEventListener("change", scheduleFotoEgri);
+    });
+
+    function drawFotoMultiChart() {
+      const svg = document.getElementById("f-istah-chart");
+      const d = fotoState.lastEgri;
+      if (!d || !d.seri || !d.seri.length) {
+        svg.innerHTML = `<rect x="12" y="16" width="436" height="210" rx="18" fill="#F7FAFE" stroke="#DCE9F7" stroke-dasharray="5 5"/>
+          <text x="230" y="114" text-anchor="middle" fill="#667082" font-size="13.5" font-weight="600">Önce 1. Adım'da bir yemek fotoğrafı puanlayın</text>
+          <text x="230" y="138" text-anchor="middle" fill="#8A93A2" font-size="12">Model baz iştah puanını hesaplayınca tüm ilaç/doz eğrileri burada çizilir.</text>`;
+        return;
+      }
+
+      const W = 460, H = 245, pL = 40, pR = 16, pT = 36, pB = 26;
+      const maxX = d.hafta;
+      const allY = [d.baz_puan, ...d.seri.map(p => p.istah_puani)];
+      d.karsilastirma.forEach(k => k.puanlar.forEach(v => allY.push(v)));
+      let minY = Math.max(0, Math.min(...allY) - 6);
+      let maxY = Math.min(100, Math.max(...allY) + 6);
+      if (maxY - minY < 14) { minY = Math.max(0, minY - 6); maxY = Math.min(100, maxY + 6); }
+
+      const sx = x => pL + (x / (maxX || 1)) * (W - pL - pR);
+      const sy = y => pT + ((maxY - y) / (maxY - minY || 1)) * (H - pT - pB);
+      const pathPts = arr => arr.map((v, i) => `${i === 0 ? "M" : "L"} ${sx(i).toFixed(1)} ${sy(v).toFixed(1)}`).join(" ");
+
+      const hi = Math.max(0, Math.min(d.seri.length - 1, fotoState.hoverIdx));
+      const hp = d.seri[hi];
+      const hx = sx(hp.hafta), hy = sy(hp.istah_puani);
+      const extX = maxX > 20 ? sx(20) : W - pR;
+      const yTicks = [maxY, (maxY + minY) / 2, minY];
+
+      // Comparison curves (other regimens subtle, selected regimen bold on top)
+      const compLines = d.karsilastirma.map(k => {
+        const isSel = k.kod === d.secilen_kod && !d.kesinti;
+        const col = DOZ_RENK[k.kod] || "#667082";
+        const w = isSel ? 3.0 : 1.7;
+        const op = isSel ? 1.0 : 0.65;
+        const dash = k.kod === d.secilen_kod && d.kesinti ? ' stroke-dasharray="5 4"' : "";
+        return `<path d="${pathPts(k.puanlar)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}"${dash} stroke-linecap="round"/>`;
+      }).join("");
+
+      const activeLine = d.kesinti
+        ? `<path d="${pathPts(d.seri.map(p => p.istah_puani))}" fill="none" stroke="#151A24" stroke-width="3.0" stroke-linecap="round"/>`
+        : "";
+
+      const tip = `Hf ${hp.hafta} · ${d.secilen_ad}: ${fmt(hp.istah_puani, 1)} (−%${fmt(hp.baskilama_pct, 0)})`;
+      const tw = Math.max(185, tip.length * 6.2 + 16);
+      const tx = Math.max(tw / 2 + 4, Math.min(W - tw / 2 - 4, hx));
+
+      svg.innerHTML = `
+        ${maxX > 20 ? `<rect x="${extX.toFixed(1)}" y="${pT}" width="${(W - pR - extX).toFixed(1)}" height="${H - pT - pB}" fill="rgba(255, 232, 198, 0.34)"/>
+        <text x="${(extX + 5).toFixed(1)}" y="${pT + 12}" fill="#A6621A" font-size="9.5" font-weight="600">20. hf sonrası (uzatma)</text>` : ""}
+        ${yTicks.map(v => `
+          <line x1="${pL}" y1="${sy(v).toFixed(1)}" x2="${W - pR}" y2="${sy(v).toFixed(1)}" stroke="#ECE9E1"/>
+          <text x="${pL - 6}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" fill="#7D8696" font-size="10.5">${Math.round(v)}</text>
+        `).join("")}
+        <line x1="${pL}" y1="${sy(d.baz_puan).toFixed(1)}" x2="${W - pR}" y2="${sy(d.baz_puan).toFixed(1)}" stroke="#9CB6D4" stroke-width="1.2" stroke-dasharray="3 3"/>
+        ${compLines}
+        ${activeLine}
+        <line x1="${hx.toFixed(1)}" y1="${pT}" x2="${hx.toFixed(1)}" y2="${H - pB}" stroke="#2980E0" stroke-width="1.3" stroke-dasharray="3 3"/>
+        ${d.karsilastirma.map(k => `<circle cx="${hx.toFixed(1)}" cy="${sy(k.puanlar[hi]).toFixed(1)}" r="${k.kod === d.secilen_kod ? 4.5 : 3}" fill="#fff" stroke="${DOZ_RENK[k.kod]}" stroke-width="2"/>`).join("")}
+        ${d.kesinti ? `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="4.8" fill="#151A24" stroke="#fff" stroke-width="2"/>` : ""}
+        <g transform="translate(${tx.toFixed(1)}, ${Math.max(15, hy - 18).toFixed(1)})">
+          <rect x="${(-tw / 2).toFixed(1)}" y="-13" width="${tw.toFixed(1)}" height="23" rx="11.5" fill="#151A24"/>
+          <text x="0" y="2.5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="600">${tip}</text>
+        </g>
+        ${[0, 12, 20, Math.round(maxX / 2), maxX].filter((v, i, a) => v <= maxX && a.indexOf(v) === i).map(x => `
+          <text x="${sx(x).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${x === maxX ? '#151A24' : '#7D8696'}" font-size="10.5">${x}. hf</text>
+        `).join("")}
+        <rect class="f-hit" x="${pL}" y="${pT}" width="${W - pL - pR}" height="${H - pT - pB}" fill="transparent" style="cursor:crosshair"/>
+      `;
+
+      const hit = svg.querySelector(".f-hit");
+      const mv = e => {
+        const r = svg.getBoundingClientRect();
+        const rx = ((e.clientX - r.left) / r.width) * W;
+        const frac = Math.max(0, Math.min(1, (rx - pL) / (W - pL - pR)));
+        const ni = Math.round(frac * (d.seri.length - 1));
+        if (ni !== fotoState.hoverIdx) { fotoState.hoverIdx = ni; drawFotoMultiChart(); }
+      };
+      hit.addEventListener("pointermove", mv);
+      hit.addEventListener("pointerdown", mv);
+    }
+
+    async function fetchFotoEgri() {
+      if (fotoState.bazPuan === null) return;
+      const brkRaw = document.getElementById("f-birakma").value.trim();
+      fotoState.birakma = brkRaw ? parseInt(brkRaw, 10) : null;
+      fotoState.atlanan = document.getElementById("f-atlanan").value.trim();
+
+      try {
+        const res = await fetch(apiUrl("/api/foto-istah-egri"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            baz_puan: fotoState.bazPuan,
+            boy: fotoState.boy,
+            kilo: fotoState.kilo,
+            diyabet: fotoState.diyabet,
+            program: true,
+            takvim: fotoState.takvim,
+            hafta: fotoState.hafta,
+            atlanan: fotoState.atlanan,
+            birakma: fotoState.birakma,
+          }),
+        });
+        const d = await res.json();
+        if (!res.ok) { showToast(d.detail || "İştah eğrisi hesaplanamadı."); return; }
+        fotoState.lastEgri = d;
+        const o = d.ozet;
+
+        document.getElementById("f-egri-badge").textContent = `${d.secilen_ad} · ${d.hafta}. hf: ${fmt(o.son_puan, 1)}`;
+        document.getElementById("fr-top-lbl").textContent = `${d.secilen_ad} · ${d.hafta}. Hafta Tahmini İştah`;
+        document.getElementById("fr-profil").textContent = fmt(o.son_puan, 1);
+
+        const rf = fotoState.lastFoto;
+        const normTxt = rf && rf.normal_puan !== undefined
+          ? ` (Normal kiloda ilaçsız: ${fmt(rf.normal_puan, 1)})`
+          : "";
+        document.getElementById("fr-normal").innerHTML = `İlaçsız başlangıç: <strong>${fmt(d.baz_puan, 1)}</strong> → ${d.hafta}. haftada <strong>${fmt(o.son_puan, 1)}</strong> (<strong>−%${fmt(o.son_baskilama_pct, 1)}</strong>)${normTxt}`;
+
+        const fk = document.getElementById("fr-kesinti");
+        if (d.kesinti) {
+          fk.style.display = "block";
+          fk.innerHTML = `<strong>Kesinti Etkisi:</strong> Kesintisiz takvimde ${d.hafta}. haftada <strong>${fmt(o.kesintisiz_son_puan, 1)}</strong> olurdu (fark: <strong>${fmt(o.son_puan - o.kesintisiz_son_puan, 1, true)} puan</strong>).`;
+        } else {
+          fk.style.display = "none";
+        }
+
+        // Right comparison cards for all 4 drugs/doses
+        document.getElementById("fr-doz-ozet").innerHTML = d.karsilastirma.map(k => {
+          const act = k.kod === d.secilen_kod;
+          return `
+            <div style="padding:10px 12px;border-radius:14px;background:${act ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.13)'};border:${act ? '1.5px solid rgba(255,255,255,0.55)' : '1px solid transparent'};display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem">${k.ad} ${act ? '★' : ''}</div>
+                <div style="font-size:0.76rem;opacity:0.86">${d.hafta}. hafta · −%${fmt(k.son_baskilama_pct, 1)} azalma</div>
+              </div>
+              <span style="font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums">${fmt(k.son_puan, 1)}</span>
+            </div>
+          `;
+        }).join("");
+
+        // Weekly table under chart
+        document.getElementById("f-tablo-sub").textContent = `${d.secilen_ad} takvimi · Başlangıç ${fmt(d.baz_puan, 1)} → ${d.hafta}. hafta ${fmt(o.son_puan, 1)} (${fmt(o.son_kg, 1)} kg)`;
+        document.getElementById("f-hafta-table").innerHTML = `
+          <thead><tr><th>Hafta</th><th>Doz (mg)</th><th>İlaç Düzeyi</th><th>Azalma</th><th>İştah Puanı</th><th>Kilo (kg)</th></tr></thead>
+          <tbody>${d.tablo.map(r => `
+            <tr>
+              <td><strong>${r.hafta}. hf</strong></td>
+              <td>${fmt(r.doz, 2)}</td>
+              <td>${fmt(r.ilac_duzeyi, 2)} mg</td>
+              <td>−%${fmt(r.baskilama_pct, 1)}</td>
+              <td><strong style="color:var(--blue-ink)">${fmt(r.istah_puani, 1)} / 100</strong></td>
+              <td>${fmt(r.kg, 1)} kg</td>
+            </tr>`).join("")}
+          </tbody>
+        `;
+
+        drawFotoMultiChart();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    const fInput = document.getElementById("f-file");
+    const fDrop = document.getElementById("f-dropzone");
+    function setFotoFile(file) {
+      if (!file) return;
+      fotoState.file = file;
+      const url = URL.createObjectURL(file);
+      document.getElementById("f-empty-hint").style.display = "none";
+      const prev = document.getElementById("f-preview");
+      prev.src = url;
+      prev.style.display = "block";
+      const nm = document.getElementById("f-file-name");
+      nm.textContent = `Seçilen fotoğraf: ${file.name}`;
+      nm.style.display = "block";
+    }
+    fDrop.addEventListener("click", () => fInput.click());
+    document.getElementById("f-pick-btn").addEventListener("click", () => fInput.click());
+    fInput.addEventListener("change", () => setFotoFile(fInput.files[0]));
+    fDrop.addEventListener("dragover", e => { e.preventDefault(); fDrop.classList.add("dragover"); });
+    fDrop.addEventListener("dragleave", () => fDrop.classList.remove("dragover"));
+    fDrop.addEventListener("drop", e => {
+      e.preventDefault(); fDrop.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) setFotoFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("f-run-btn").addEventListener("click", async () => {
+      if (!fotoState.file) { showToast("Önce bir yemek fotoğrafı seçin."); return; }
+      const btn = document.getElementById("f-run-btn");
+      btn.disabled = true;
+      btn.textContent = "CLIP Puanlıyor...";
+      try {
+        const fd = new FormData();
+        fd.append("file", fotoState.file);
+        fd.append("cinsiyet", fotoState.cinsiyet);
+        fd.append("diyet", fotoState.diyet);
+        fd.append("yas", String(fotoState.yas));
+        fd.append("boy", String(fotoState.boy));
+        fd.append("kilo", String(fotoState.kilo));
+
+        const res = await fetch(apiUrl("/api/foto"), { method: "POST", body: fd });
+        let r;
+        try {
+          r = await res.json();
+        } catch {
+          showToast(`Sunucu beklenmeyen yanıt verdi (HTTP ${res.status}). Sayfayı yenileyip tekrar deneyin.`);
+          return;
+        }
+        if (!res.ok || r.hata) {
+          showToast(r.hata || r.detail || `Fotoğraf puanlanamadı (HTTP ${res.status}).`);
+          return;
+        }
+        const badge = document.getElementById("f-food-badge");
+        badge.textContent = `Yemek olasılığı: %${fmt(r.yemek_olasiligi, 0)}`;
+
+        if (!r.yemek_mi) {
+          badge.style.background = "var(--warn-bg)";
+          badge.style.color = "var(--warn-ink)";
+          fotoState.bazPuan = null;
+          fotoState.lastEgri = null;
+          document.getElementById("f-genel-val").textContent = "—";
+          document.getElementById("f-model-sub").textContent = r.mesaj;
+          document.getElementById("fr-profil").textContent = "—";
+          document.getElementById("fr-normal").textContent = r.mesaj;
+          drawFotoMultiChart();
+          return;
+        }
+
+        badge.style.background = "var(--ok-bg)";
+        badge.style.color = "var(--ok-ink)";
+        fotoState.lastFoto = r;
+        const baz = r.profil_puan !== undefined ? r.profil_puan : r.genel_puan;
+        fotoState.bazPuan = baz;
+
+        document.getElementById("f-genel-val").textContent = fmt(baz, 1);
+        document.getElementById("f-model-pill").textContent = r.bmi_grubu ? `BMI ${fmt(r.bmi, 1)} (${r.bmi_grubu})` : r.model_adi;
+        document.getElementById("f-model-sub").textContent = `Genel ortalama: ${fmt(r.genel_puan, 1)} · Normal kiloda: ${fmt(r.normal_puan, 1)} (fark ${fmt(r.normal_fark, 1, true)})`;
+
+        const ptr = document.getElementById("f-crav-ptr");
+        ptr.style.opacity = "1";
+        ptr.style.left = `${Math.max(4, Math.min(96, baz)).toFixed(1)}%`;
+
+        await fetchFotoEgri();
+        showToast("Fotoğraf puanlandı ve ilaç karşılaştırma grafiği oluşturuldu.");
+      } catch (err) {
+        console.error(err);
+        showToast("Sunucuya ulaşılamadı. http://127.0.0.1:7860 adresini yenileyip tekrar deneyin.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Fotoğrafı Puanla";
+      }
+    });
+
+    document.getElementById("f-to-sonuc").addEventListener("click", () => openTab("sonuclar"));
+    drawFotoMultiChart();
+
+    // =========================================================================
+    // TAB 4 · SONUÇLAR LOGIC
+    // =========================================================================
+    function renderCleanTable(elId, data) {
+      const tbl = document.getElementById(elId);
+      tbl.innerHTML = `
+        <thead><tr>${data.kolonlar.map(c => `<th>${c}</th>`).join("")}</tr></thead>
+        <tbody>${data.satirlar.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody>
+      `;
+    }
+
+    async function fetchSonuclar() {
+      try {
+        const res = await fetch(apiUrl("/api/sonuclar"));
+        const d = await res.json();
+        sonuclarYuklendi = true;
+        renderCleanTable("tbl-basari", d.basari);
+        renderCleanTable("tbl-sizinti", d.sizinti);
+        renderCleanTable("tbl-dogrulama", d.dogrulama);
+        renderCleanTable("tbl-anomali", d.anomali);
+
+        const gal = document.getElementById("s-gallery");
+        gal.innerHTML = d.grafikler.map(g => `
+          <div class="gallery-card" data-url="${apiUrl(g.url)}" data-title="${g.baslik}">
+            <strong style="font-size:0.96rem;display:block;margin-bottom:4px">${g.baslik}</strong>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">${g.aciklama}</div>
+            <img src="${apiUrl(g.url)}" alt="${g.baslik}" loading="lazy" />
+          </div>
+        `).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.querySelectorAll("[data-ssub]").forEach(b => b.addEventListener("click", () => {
+      const target = b.dataset.ssub;
+      ["basari", "sizinti", "dogrulama", "anomali", "grafikler"].forEach(s => {
+        document.getElementById(`spanel-${s}`).style.display = s === target ? "block" : "none";
+      });
+      document.querySelectorAll("[data-ssub]").forEach(x => x.classList.toggle("active", x.dataset.ssub === target));
+    }));
+
+    // Lightbox for charts
+    const lb = document.getElementById("lightbox");
+    document.getElementById("s-gallery").addEventListener("click", e => {
+      const card = e.target.closest(".gallery-card");
+      if (!card) return;
+      document.getElementById("lb-title").textContent = card.dataset.title;
+      document.getElementById("lb-img").src = card.dataset.url;
+      lb.classList.add("open");
+    });
+    document.getElementById("lb-close").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    initHastaKan();
+    initHastaOyku();
+    paintOykuPills();
+    fetchHasta();
+  </script>
+</body>
+</html>

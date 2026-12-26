@@ -1,0 +1,38 @@
+calisma,kol,doz_mg,takvim,hafta,birakma_haftasi,n,diyabet,program,bas_kilo,bas_bmi,bas_bmi_kaynak,bas_hba1c,kilo_kg,kilo_yuzde,hba1c_degisim,estimand,kaynak,not
+FAZ2,plasebo,0,yok,12,,46,1,standart,90.5,31.7,makale,8.1,-1.2,,-0.5,tedavide,Nauck 2016 Diabetes Care 39:231,
+FAZ2,0.1 mg,0.1,sabit,12,,47,1,standart,89.5,31.5,makale,8.1,-0.8,,-0.6,tedavide,Nauck 2016 Diabetes Care 39:231,degisim = plasebo + makaledeki fark (turetilmis)
+FAZ2,0.2 mg,0.2,sabit,12,,43,1,standart,86.3,30.4,makale,8.1,-1.1,,-0.9,tedavide,Nauck 2016 Diabetes Care 39:231,degisim = plasebo + makaledeki fark (turetilmis)
+FAZ2,0.4 mg,0.4,sabit,12,,48,1,standart,87.0,29.7,makale,8.1,-2.0,,-1.1,tedavide,Nauck 2016 Diabetes Care 39:231,degisim = plasebo + makaledeki fark (turetilmis)
+FAZ2,0.8 mg,0.8,sabit,12,,42,1,standart,85.9,30.7,makale,8.1,-3.4,,-1.5,tedavide,Nauck 2016 Diabetes Care 39:231,degisim = plasebo + makaledeki fark (turetilmis)
+FAZ2,0.8 mg hizli artis,0.8,faz2_08E,12,,43,1,standart,85.7,31.2,makale,8.1,-3.6,,-1.5,tedavide,Nauck 2016 Diabetes Care 39:231,degisim = plasebo + makaledeki fark (turetilmis)
+FAZ2,1.6 mg hizli artis,1.6,faz2_16E,12,,47,1,standart,84.5,30.9,makale,8.1,-4.8,,-1.7,tedavide,Nauck 2016 Diabetes Care 39:231,
+SUSTAIN1,plasebo,0,yok,30,,129,1,standart,89.1,32.9,calisma ortalamasi,8.0,-1.2,,-0.1,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN1,0.5 mg,0.5,ozempic,30,,128,1,standart,89.8,32.9,calisma ortalamasi,8.1,-3.8,,-1.4,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN1,1.0 mg,1.0,ozempic,30,,130,1,standart,96.9,32.9,calisma ortalamasi,8.1,-4.7,,-1.6,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN2,0.5 mg,0.5,ozempic,56,,409,1,standart,89.9,32.5,calisma ortalamasi,8.0,-4.2,,-1.3,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN2,1.0 mg,1.0,ozempic,56,,409,1,standart,89.2,32.5,calisma ortalamasi,8.0,-5.5,,-1.5,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN3,1.0 mg,1.0,ozempic,56,,404,1,standart,96.2,33.8,calisma ortalamasi,8.4,-4.8,,-1.4,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN4,0.5 mg,0.5,ozempic,30,,362,1,standart,93.7,33.0,calisma ortalamasi,8.1,-3.2,,-1.2,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN4,1.0 mg,1.0,ozempic,30,,360,1,standart,94.0,33.0,calisma ortalamasi,8.2,-4.7,,-1.5,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+SUSTAIN5,plasebo,0,yok,30,,133,1,standart,89.9,32.2,calisma ortalamasi,8.4,-1.2,,-0.2,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,bazal insulin uzerine
+SUSTAIN5,0.5 mg,0.5,ozempic,30,,132,1,standart,92.7,32.2,calisma ortalamasi,8.4,-3.5,,-1.3,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,bazal insulin uzerine
+SUSTAIN5,1.0 mg,1.0,ozempic,30,,131,1,standart,92.5,32.2,calisma ortalamasi,8.3,-6.0,,-1.7,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,bazal insulin uzerine
+SUSTAIN6,plasebo,0,yok,104,,1649,1,standart,92.1,,yok,8.7,-0.65,,-0.4,tedavide,Marso 2016 NEJM 375:1834,kilo: ilac kollarindan farklar cikarilarak (iki plasebo ortalamasi)
+SUSTAIN6,0.5 mg,0.5,ozempic,104,,826,1,standart,92.1,,yok,8.7,-3.6,,-1.1,tedavide,Marso 2016 NEJM 375:1834,
+SUSTAIN6,1.0 mg,1.0,ozempic,104,,822,1,standart,92.1,,yok,8.7,-4.9,,-1.4,tedavide,Marso 2016 NEJM 375:1834,
+SUSTAIN7,0.5 mg,0.5,ozempic,40,,301,1,standart,96.4,33.7,makale,8.3,-4.6,,-1.5,tedavide,Pratley 2018 Lancet Diabetes Endocrinol 6:275,
+SUSTAIN7,1.0 mg,1.0,ozempic,40,,300,1,standart,95.5,33.6,makale,8.2,-6.5,,-1.8,tedavide,Pratley 2018 Lancet Diabetes Endocrinol 6:275,
+FORTE,1.0 mg,1.0,ozempic,40,,481,1,standart,98.6,,yok,8.8,-5.6,,-1.9,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+FORTE,2.0 mg,2.0,ozempic,40,,480,1,standart,100.1,,yok,8.9,-6.4,,-2.1,ITT (RD-MI),Ozempic ABD prospektusu bolum 14,
+STEP1,plasebo,0,yok,68,,655,0,yasam tarzi,105.2,37.9,calisma ortalamasi,,,-2.4,,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,
+STEP1,2.4 mg,2.4,wegovy,68,,1306,0,yasam tarzi,105.4,37.9,calisma ortalamasi,,,-14.9,,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,
+STEP2,plasebo,0,yok,68,,403,1,yasam tarzi,100.5,35.7,calisma ortalamasi,8.1,,-3.4,-0.4,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,
+STEP2,1.0 mg,1.0,ozempic,68,,403,1,yasam tarzi,99.0,35.7,calisma ortalamasi,8.1,,-7.0,,ITT,Davies 2021 Lancet 397:971; EudraCT 2017-003414-10,
+STEP2,2.4 mg,2.4,wegovy,68,,404,1,yasam tarzi,99.9,35.7,calisma ortalamasi,8.1,,-9.6,-1.6,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,
+STEP3,plasebo,0,yok,68,,204,0,yogun program,103.7,38.0,calisma ortalamasi,,,-5.7,,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,8 hafta dusuk kalorili diyet dahil
+STEP3,2.4 mg,2.4,wegovy,68,,407,0,yogun program,106.9,38.0,calisma ortalamasi,,,-16.0,,ITT (RD-MI),Wegovy ABD prospektusu bolum 14,8 hafta dusuk kalorili diyet dahil
+STEP4,ilk 20 hafta (herkes),2.4,wegovy,20,,803,0,yasam tarzi,107.2,,yok,,,-10.6,,ITT,Rubino 2021 JAMA (PMC10092086 Tablo 2),
+STEP4,devam,2.4,wegovy,68,,535,0,yasam tarzi,107.2,,yok,,,-17.4,,ITT,Rubino 2021 JAMA (PMC10092086 Tablo 2),
+STEP4,20. haftada birakan,2.4,wegovy,68,20,268,0,yasam tarzi,107.2,,yok,,,-5.0,,ITT,Rubino 2021 JAMA (PMC10092086 Tablo 2),20. haftadan sonra plasebo
+STEP8,plasebo,0,yok,68,,85,0,yasam tarzi,104.5,37.5,calisma ortalamasi,,,-1.9,,ITT,Rubino 2022 JAMA 327:138,plasebo kollarinin birlesimi
+STEP8,2.4 mg,2.4,wegovy,68,,126,0,yasam tarzi,104.5,37.5,calisma ortalamasi,,,-15.8,,ITT,Rubino 2022 JAMA 327:138,

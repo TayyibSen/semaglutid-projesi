@@ -1,0 +1,14 @@
+parametre,deger,alt_10,ust_90
+Emax_kilo,15.325,11.571,24.893
+EC50_kilo,0.758,0.462,1.737
+hiz_kilo,0.088,0.07,0.145
+plasebo_standart,-0.996,-2.002,-0.755
+plasebo_yasam,-3.08,-4.067,-2.668
+plasebo_yogun,-4.32,-14.91,0.815
+diyabet_azaltma,0.461,0.311,0.588
+bmi_egimi,0.018,-0.067,0.1
+Emax_hba1c,1.791,1.439,2.403
+EC50_hba1c,0.57,0.222,0.986
+hiz_hba1c,0.173,0.173,0.173
+plasebo_hba1c,-0.378,-0.4,-0.252
+bas_hba1c_egimi,0.135,-0.292,0.409

@@ -1,0 +1,4 @@
+yontem,yakalanan,alarm_dogrulugu,"lb, kg diye yazilmis","inc, cm diye yazilmis",boy ve kilo yer degismis,kiloda ondalik kaymasi,gercek_BMI55_ustu_yanlis_alarm_orani
+"Sabit sinir (boy 120-220, kilo 30-300)",0.712,1.0,0.068,1.0,0.808,1.0,0.0
+Isolation Forest,0.918,0.91,0.711,1.0,0.98,1.0,0.155
+Boy-kilo ile kayitli BMI tutarliligi,1.0,1.0,1.0,1.0,1.0,1.0,0.0

@@ -1,0 +1,30 @@
+{
+ "ham_satir": 1172,
+ "bos_veya_ozet_satir": 2,
+ "metin_deger_bosaltildi: fibre_100g (provided by M": 328,
+ "metin_deger_bosaltildi: protein_100g": 328,
+ "metin_deger_bosaltildi: fat_100g": 328,
+ "metin_deger_bosaltildi: carbs_100g": 328,
+ "metin_deger_bosaltildi: grams_total": 328,
+ "gorseli_bulunamayan": 0,
+ "yemek": 896,
+ "esya": 274,
+ "kalori_tutarsiz_(>%5)": 0,
+ "kalori_asiri_uc": 47,
+ "kalori_uc_esigi": 1602.3,
+ "piksel_kopyasi_olan_gorsel": 2,
+ "kopya_ciftleri": [
+  {
+   "gorsel": [
+    15,
+    120
+   ],
+   "ad": "croissants",
+   "benzerlik": 0.971,
+   "puanlar": [
+    42.3,
+    33.8
+   ]
+  }
+ ]
+}

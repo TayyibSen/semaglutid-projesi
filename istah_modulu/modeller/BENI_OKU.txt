@@ -1,0 +1,7 @@
+Arayuzun "Foto ile istek" sekmesi modelleri bu klasorden okur.
+Colab'da istah_modulu/foto_modulu_temiz.ipynb defterini calistir; Drive'daki
+FoodPics_Models klasorunde olusan su dosyalari buraya kopyala:
+  gorev1_yemek_siniflandirici.joblib
+  gorev2_istek.joblib
+  gorev3_profil_istek.joblib
+Fotografi puanlamak icin ayrica: pip install torch transformers timm

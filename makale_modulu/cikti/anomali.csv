@@ -1,0 +1,12 @@
+kontrol,nerede,ayrinti
+Kollar arasi baslangic kilosu farki,SUSTAIN1 1.0 mg,"96.9 kg, calisma ortalamasi 92.0 kg"
+Farkli analiz yontemi (estimand),ITT,"STEP2, STEP4, STEP8"
+Farkli analiz yontemi (estimand),ITT (RD-MI),"FORTE, STEP1, STEP2, STEP3, SUSTAIN1, SUSTAIN2, SUSTAIN3, SUSTAIN4, SUSTAIN5"
+Farkli analiz yontemi (estimand),tedavide,"FAZ2, SUSTAIN6, SUSTAIN7"
+kg'dan yuzdeye cevrilen kol,25 kol,kol ortalama kilosuna bolundu (yaklasik)
+BMI'si kilodan tahmin edilen kol,"FORTE, STEP4, SUSTAIN6",makalede BMI yok
+Disarida birakilinca kotu tahmin edilen kol,FAZ2 1.6 mg hizli artis,"gercek -5.7%, tahmin -3.5%"
+Disarida birakilinca kotu tahmin edilen kol,STEP2 1.0 mg,"gercek -7.0%, tahmin -8.8%"
+Disarida birakilinca kotu tahmin edilen kol,STEP3 plasebo,"gercek -5.7%, tahmin -2.6%"
+Disarida birakilinca kotu tahmin edilen kol,STEP4 devam,"gercek -17.4%, tahmin -14.6%"
+Disarida birakilinca kotu tahmin edilen kol,STEP4 20. haftada birakan,"gercek -5.0%, tahmin -2.9%"

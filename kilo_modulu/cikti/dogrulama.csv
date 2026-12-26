@@ -1,0 +1,40 @@
+calisma,kol,olcu,yayin,simulasyon,fark,tur
+STEP1,"Diyabetsiz, 2,4 mg",Ortalama degisim (%),-15.6,-15.6,0.0,kalibrasyonda kullanildi
+STEP1,"Diyabetsiz, 2,4 mg",Standart sapma,10.1,10.1,-0.0,kalibrasyonda kullanildi
+STEP1,"Diyabetsiz, 2,4 mg",>=%5 kilo veren (%),86.4,85.4,-1.0,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, 2,4 mg",>=%10 kilo veren (%),69.1,71.2,2.1,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, 2,4 mg",>=%15 kilo veren (%),50.5,52.4,1.9,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, 2,4 mg",>=%20 kilo veren (%),32.0,33.2,1.2,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, 2,4 mg","Baslangic <90 kg, ort (%)",-17.2,-17.9,-0.7,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, 2,4 mg","Baslangic >=115 kg, ort (%)",-12.8,-12.8,0.0,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, plasebo",Ortalama degisim (%),-2.8,-2.8,0.0,kalibrasyonda kullanildi
+STEP1,"Diyabetsiz, plasebo",Standart sapma,6.5,6.5,0.0,kalibrasyonda kullanildi
+STEP1,"Diyabetsiz, plasebo",>=%5 kilo veren (%),31.5,36.7,5.2,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, plasebo",>=%10 kilo veren (%),12.0,13.3,1.3,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, plasebo",>=%15 kilo veren (%),4.9,3.0,-1.9,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP1,"Diyabetsiz, plasebo",>=%20 kilo veren (%),1.7,0.4,-1.3,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 2,4 mg",Ortalama degisim (%),-9.9,-9.9,-0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, 2,4 mg",Standart sapma,8.0,8.0,0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, 2,4 mg",>=%5 kilo veren (%),68.8,73.0,4.2,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 2,4 mg",>=%10 kilo veren (%),45.6,49.6,4.0,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 2,4 mg",>=%15 kilo veren (%),25.8,26.3,0.5,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 2,4 mg",>=%20 kilo veren (%),13.1,10.3,-2.8,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 1,0 mg",Ortalama degisim (%),-7.2,-7.2,0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, 1,0 mg",Standart sapma,6.6,6.6,0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, 1,0 mg",>=%5 kilo veren (%),57.1,63.0,5.9,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 1,0 mg",>=%10 kilo veren (%),28.7,33.5,4.8,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 1,0 mg",>=%15 kilo veren (%),13.7,11.9,-1.8,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, 1,0 mg",>=%20 kilo veren (%),4.7,2.6,-2.1,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, plasebo",Ortalama degisim (%),-3.3,-3.3,0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, plasebo",Standart sapma,5.5,5.5,-0.0,kalibrasyonda kullanildi
+STEP2,"Diyabetli, plasebo",>=%5 kilo veren (%),28.5,37.9,9.4,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, plasebo",>=%10 kilo veren (%),8.2,11.1,2.9,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, plasebo",>=%15 kilo veren (%),3.2,1.6,-1.6,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP2,"Diyabetli, plasebo",>=%20 kilo veren (%),1.6,0.1,-1.5,"ayni calisma, kalibrasyonda kullanilmadi"
+STEP8,"Diyabetsiz, 2,4 mg",Ortalama degisim (%),-15.8,-16.0,-0.2,dis dogrulama
+STEP8,"Diyabetsiz, 2,4 mg",>=%10 kilo veren (%),70.9,72.3,1.4,dis dogrulama
+STEP8,"Diyabetsiz, 2,4 mg",>=%15 kilo veren (%),55.6,54.0,-1.7,dis dogrulama
+STEP8,"Diyabetsiz, 2,4 mg",>=%20 kilo veren (%),38.5,34.7,-3.8,dis dogrulama
+STEP8,"Diyabetsiz, plasebo",Ortalama degisim (%),-1.9,-2.8,-0.9,dis dogrulama
+STEP8,"Diyabetsiz, plasebo",>=%15 kilo veren (%),6.4,3.1,-3.3,dis dogrulama
+STEP8,"Diyabetsiz, plasebo",>=%20 kilo veren (%),2.6,0.4,-2.2,dis dogrulama

@@ -1,0 +1,5 @@
+hedef,kurulum,mean,std
+Tum ziyaretler,Dogru: hastaya gore ayrim,0.317,0.022
+Tum ziyaretler,Sizinti: satira gore ayrim,0.822,0.014
+68. hafta sonucu,Dogru: yalniz baslangic bilgisi,0.306,0.027
+68. hafta sonucu,Sizinti: 68. hafta BMI'si girdide,0.949,0.006

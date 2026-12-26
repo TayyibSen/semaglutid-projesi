@@ -1,0 +1,7 @@
+model,egitim,hata_zayif,hata_digerleri,zayifta_fark (%95 GA)
+Dogrusal,Yalniz gercek profiller,0.74,0.5,+0.00 ± 0.00
+Gradient boosting,Yalniz gercek profiller,1.38,1.19,+0.00 ± 0.00
+Dogrusal,+ sentetik (sonuc kaynaktan),1.2,0.64,+0.46 ± 0.10
+Gradient boosting,+ sentetik (sonuc kaynaktan),1.82,1.19,+0.43 ± 0.16
+Dogrusal,+ sentetik (sonuc formulden),0.61,0.47,-0.14 ± 0.06
+Gradient boosting,+ sentetik (sonuc formulden),1.14,1.11,-0.25 ± 0.08
